@@ -1,0 +1,87 @@
+/* AUTOGENERISANO iz dizajnerovog listing.css (v216): build/listing.py. Ne menjati ručno. */
+#tracker-list{--blue:#006bff;--ease:cubic-bezier(.22,.78,.24,1);--on-light-100:#18181A;--on-light-60:color-mix(in srgb,#18181A 60%,transparent);--on-light-82:color-mix(in srgb,#18181A 82%,transparent);--soft:#f5f5f9;--edge:80px;--cap:1280px;--type-body-m:400 16px/24px "Geist RM",Geist,Arial,sans-serif;--type-body-s:400 14px/20px "Geist RM",Geist,Arial,sans-serif;--type-button-m:600 16px/24px "Geist RM",Geist,Arial,sans-serif;--type-button-s:600 14px/20px "Geist RM",Geist,Arial,sans-serif;font:var(--type-body-m);letter-spacing:0;font-synthesis:none;-webkit-font-smoothing:antialiased;margin:0;max-width:none;box-sizing:border-box;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px)}
+:where(#tracker-list) *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:where(#tracker-list) :is(h1,h2,p,button){margin:0;padding:0;color:inherit}
+:where(#tracker-list) :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;transition:background .28s,color .28s,opacity .28s,transform .32s var(--ease)}
+:where(#tracker-list) :is(a,button):active{transform:scale(.965)}
+#tracker-list :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+:where(#tracker-list) img{display:block;max-width:none;height:auto;user-select:none}
+#tracker-list .wrap{width:min(calc(100% - 2 * var(--edge)),var(--cap));max-width:none;margin-inline:auto;padding:0}
+#tracker-list .icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#tracker-list .pill{height:56px;border-radius:999px;padding:0 32px;background:var(--blue);color:#fff;letter-spacing:0;font:var(--type-button-m)}
+#tracker-list .pill:hover{background:#0057db}
+#tracker-list .pill:active{background:#003da6}
+#tracker-list{background:white;padding-block:70px 96px;color:var(--on-light-100)}
+#tracker-list .listing-head,#tracker-list .listing-action,#tracker-list .listing-switch{display:flex;align-items:center;justify-content:space-between}
+#tracker-list #listing-title{font:600 48px/60px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.03em;outline:none}
+#tracker-list .listing-switch{padding:4px;background:var(--soft);border-radius:99px}
+#tracker-list .listing-switch button{width:40px;height:40px;border-radius:50%;color:var(--on-light-60)}
+#tracker-list .listing-switch button:is(:hover,[aria-pressed=true]){color:var(--blue)}
+#tracker-list .listing-switch button[aria-pressed=true]{background:white;box-shadow:0 2px 8px #0001}
+#tracker-list .listing-switch .icon{width:20px;height:20px;stroke-width:1.8}
+#tracker-list .listing-items{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#tracker-list .listing-item{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;gap:20px;border-radius:24px}
+#tracker-list .listing-image{display:grid;place-items:center;aspect-ratio:1.16;width:100%;background:var(--soft);border-radius:24px;overflow:hidden}
+#tracker-list .listing-image img{width:65%;height:65%;object-fit:contain;grid-area:1/1;min-width:0;min-height:0;transition:transform .4s var(--ease)}
+#tracker-list .listing-image{grid-template:100% / 100%}
+#tracker-list .listing-copy h2{font:600 24px/30px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.03em}
+#tracker-list .listing-copy p,#tracker-list .listing-plan p{font:var(--type-body-m);margin-top:6px;color:var(--on-light-82)}
+#tracker-list .listing-action{gap:8px}
+#tracker-list .listing-action strong{font:600 20px/26px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.02em}
+#tracker-list .listing-action .pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding-inline:28px;white-space:nowrap;transition:background .25s}
+@media(hover:hover){
+#tracker-list .listing-item:hover .listing-image img{transform:scale(1.06)}
+#tracker-list .listing-item:hover .pill{background:#0057db}
+}
+#tracker-list .listing-plan{margin-top:72px;border-radius:24px;background:#eaf4ff;position:relative;overflow:hidden;padding:56px;min-height:212px;display:flex;align-items:center}
+#tracker-list .listing-plan img{position:absolute;right:0;top:0;width:54%;height:100%;object-fit:contain;object-position:right}
+#tracker-list .listing-plan div{position:relative;max-width:50%}
+#tracker-list .listing-plan h2{font:600 36px/44px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.035em}
+#tracker-list .listing-items[data-view=list]{grid-template-columns:1fr;gap:20px}
+#tracker-list .listing-items[data-view=list] .listing-item{grid-template-columns:clamp(140px,17vw,220px) 1fr auto;grid-template-rows:auto;align-items:center;gap:32px}
+#tracker-list .listing-items[data-view=list] .listing-action{gap:32px}
+@media(max-width:1279px){
+#tracker-list #listing-title{font-size:44px;line-height:48px}
+#tracker-list .listing-plan{padding:40px;min-height:180px}
+#tracker-list .listing-plan h2{font-size:30px;line-height:36px}
+#tracker-list .listing-action .pill{padding-inline:20px}
+}
+@media(max-width:1023px){
+#tracker-list{padding-block:44px 64px}
+#tracker-list #listing-title{font-size:36px;line-height:40px}
+#tracker-list .listing-items{gap:16px;margin-top:32px}
+#tracker-list .listing-item{gap:16px}
+#tracker-list .listing-image{border-radius:18px}
+#tracker-list .listing-copy h2{font-size:20px;line-height:26px}
+#tracker-list .listing-action strong{font-size:17px}
+#tracker-list .listing-action .pill{font:var(--type-button-s);padding-inline:16px;height:44px}
+#tracker-list .listing-plan{margin-top:48px;padding:32px}
+#tracker-list .listing-items[data-view=list] .listing-action{gap:16px}
+}
+@media(max-width:767px){
+#tracker-list{padding-block:32px 56px}
+#tracker-list #listing-title{font-size:28px;line-height:34px}
+#tracker-list .listing-items{grid-template-columns:1fr;margin-top:24px;gap:36px}
+#tracker-list .listing-image{aspect-ratio:1.35}
+#tracker-list .listing-copy h2{font-size:22px;line-height:28px}
+#tracker-list .listing-action .pill{font:var(--type-button-m);padding-inline:24px;height:48px}
+#tracker-list .listing-action strong{font-size:19px}
+#tracker-list .listing-plan{display:flex;flex-direction:column-reverse;padding:24px 0 0;gap:8px;margin-top:40px}
+#tracker-list .listing-plan div{max-width:none;width:100%;padding-inline:24px}
+#tracker-list .listing-plan h2{font-size:24px;line-height:30px}
+#tracker-list .listing-plan img{position:static;width:100%;height:auto;mask-image:linear-gradient(transparent,black 30%)}
+#tracker-list .listing-items[data-view=list] .listing-item{grid-template-columns:28% 1fr;gap:10px 14px;grid-template-rows:auto auto}
+#tracker-list .listing-items[data-view=list] .listing-image{grid-row:1/3;aspect-ratio:.82}
+#tracker-list .listing-items[data-view=list] img{width:84%;height:84%}
+#tracker-list .listing-items[data-view=list] h2{font-size:18px;line-height:22px}
+#tracker-list .listing-items[data-view=list] p{font:var(--type-body-s)}
+#tracker-list .listing-items[data-view=list] .listing-action{gap:6px;flex-wrap:wrap}
+#tracker-list .listing-items[data-view=list] strong{font-size:16px}
+#tracker-list .listing-items[data-view=list] .pill{font:var(--type-button-s);height:44px;padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){
+#tracker-list .listing-item:hover img{transform:none}
+}
+@media(max-width:1023px){#tracker-list{--cap:800px}}
+@media(max-width:1023px) and (min-width:768px){#tracker-list{--edge:24px}}
+@media(max-width:767px){#tracker-list{--edge:16px;--cap:735px;min-height:calc(100svh - 69px)}}

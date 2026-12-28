@@ -1,0 +1,35 @@
+/* Samo editor za /home/: sav tekst i sve slike vidljivi, raspoređeni po sekcijama kao na sajtu. */
+.rmh-home{max-width:none!important;font-family:Geist,Arial,sans-serif;color:#18181a}
+.rmh-home .rmh-ed{box-sizing:border-box;max-width:none!important;margin:0!important;padding:56px max(24px,calc((100% - 1120px)/2));text-align:center}
+.rmh-home .rmh-ed>*,.rmh-home .rmh-card>*{max-width:none!important;margin:0 0 12px!important}
+.rmh-home h1{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-.03em}
+.rmh-home h2{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.03em}
+.rmh-home h3{font-size:18px;line-height:24px;font-weight:600}
+.rmh-home p{font-size:16px;line-height:24px}
+.rmh-home [class*="eyebrow"]{color:#006bff}
+.rmh-home img{display:block;width:100%;height:auto;border-radius:16px;object-fit:cover}
+.rmh-home figure{width:100%}
+.rmh-home [class*="-button"]{display:inline-block;padding:10px 24px;border-radius:99px;background:#006bff;color:#fff;font-weight:600}
+.rmh-home .rmh-card{box-sizing:border-box;padding:16px;border:1px dashed #9aa4b844;border-radius:20px;text-align:left}
+/* Hero */
+.rmh-home .rmh-ed--hero{padding-top:128px;background:#0b1220;color:#fff;text-align:left;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rmh-home .rmh-ed--hero>:not(.rmh-slide){grid-column:1/-1;justify-self:start}
+.rmh-home .rmh-ed--hero h1{color:#fff}
+.rmh-home .rmh-slide img{aspect-ratio:3/2}
+.rmh-home .f-device-vehicles img,.rmh-home .f-device-kids img,.rmh-home .f-device-pets img{width:96px;aspect-ratio:1;object-fit:contain;background:#fff}
+/* Pogodnosti */
+.rmh-home .rmh-ed--benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-block:24px}
+/* Kartice */
+.rmh-home .rmh-ed--stories,.rmh-home .rmh-ed--perks,.rmh-home .rmh-ed--app{display:grid;gap:16px;align-content:start}
+.rmh-home .rmh-ed--stories{grid-template-columns:repeat(3,1fr)}
+.rmh-home .rmh-ed--perks,.rmh-home .rmh-ed--app{grid-template-columns:repeat(4,1fr)}
+.rmh-home .rmh-ed--perks>:not(.rmh-card),.rmh-home .rmh-ed--app>:not(.rmh-card){grid-column:1/-1}
+.rmh-home .rmh-ed--products,.rmh-home .rmh-ed--solutions{background:#f4f4f9}
+.rmh-home .rmh-ed--solutions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rmh-home .rmh-ed--solutions>:not(.rmh-card){grid-column:1/-1}
+.rmh-home .rmh-case [class*="-q"]{font-weight:600}
+.rmh-home .rmh-ed--app{background:#18181a;color:#fff}
+.rmh-home .rmh-ed--app h2{color:#fff}
+.rmh-home .rmh-ed--fleet{background:#0b0f16;color:#fff;text-align:left}
+.rmh-home .rmh-ed--fleet h2{color:#fff}
+@media (max-width:900px){.rmh-home .rmh-ed{grid-template-columns:1fr!important}}

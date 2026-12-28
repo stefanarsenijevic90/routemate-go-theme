@@ -1,0 +1,209 @@
+/* Korpa, checkout, neuspelo plaćanje: 1:1 po dizajnerovom HTML fajlu (#purchase). */
+.rm-main.rm-cart,.rm-main.rm-co:has(.rm-buy){display:block;max-width:none;margin:0;padding:72px 0 112px;color:#18181a;font:400 16px/24px var(--wp--preset--font-family--geist)}
+.rm-main.rm-cart>*,.rm-main.rm-co:has(.rm-buy)>*{max-width:none;margin-block:0}
+.rm-main.rm-cart:has(.rm-buy--center),.rm-main.rm-co:has(.rm-buy--center){display:flex;flex-direction:column;justify-content:center}
+.rm-buy{width:100%}
+.rm-buy .rm-wrap{width:min(100% - 160px,1200px);margin-inline:auto}
+.rm-buy :is(h1,h2,p,ul,li,small){margin:0;padding:0}
+.rm-buy ul{list-style:none}
+.rm-buy h1{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.03em;text-align:left}
+.rm-buy h2{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.03em}
+.rm-buy .rm-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(376px,1fr);gap:8%;margin-top:40px;align-items:start}
+.rm-buy :is(.rm-sum,form>div,.rm-center,.rm-sum__rows){min-width:0}
+.rm-buy .rm-sum{display:grid;gap:24px;position:sticky;top:calc(var(--rm-header-h) + var(--wp-admin--admin-bar--height,0px) + 20px);box-sizing:border-box;padding:32px;border-radius:24px;background:#f5f5f9}
+.rm-buy a{text-decoration:none}
+.rm-main .rm-buy .rm-pill{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:48px;min-height:48px;margin:0;padding:0 24px;border:0;border-radius:999px;background:#006bff;color:#fff;font:600 16px/24px var(--wp--preset--font-family--geist);cursor:pointer}
+.rm-main .rm-buy .rm-pill:hover{background:#0057db;color:#fff}
+.rm-main .rm-buy .rm-pill:active{background:#003da6}
+.rm-buy .rm-link{color:#006bff;font-size:14px;line-height:20px;font-weight:500;justify-self:center}
+.rm-buy .rm-link--m{font-size:16px;line-height:24px}
+.rm-buy .rm-link:hover{color:#006bff;text-decoration:underline}
+
+/* Stavke */
+.rm-buy .rm-lines .rm-line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding:24px 0;border:0;border-bottom:1px solid #e8e8e8;font-size:18px;line-height:26px;font-weight:600}
+.rm-buy .rm-lines .rm-line:first-child{padding-top:0}
+.rm-buy .rm-line__img{display:block;width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:16px;overflow:hidden;background:#f5f5f9}
+.rm-buy .rm-lines .rm-line__img{grid-row:1/3}
+.rm-buy .rm-line__img img{display:block;width:100%;height:100%;object-fit:contain}
+.rm-buy .rm-line__name a{color:inherit}
+.rm-buy .rm-line small{display:block;margin-top:4px;color:#626267;font-size:14px;line-height:20px;font-weight:400}
+.rm-buy .rm-line__tools{grid-column:2/-1;display:flex;align-items:center;gap:20px}
+.rm-buy .rm-qty{display:flex;align-items:center;flex:none;gap:0;border:1px solid #dddde1;border-radius:32px;font-size:14px;line-height:20px;font-weight:500}
+.rm-main .rm-buy .rm-qty button{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#18181a;cursor:pointer}
+.rm-buy .rm-qty button::before{content:"";position:absolute;inset:4px;border-radius:50%;z-index:-1;transition:background .15s}
+.rm-buy .rm-qty button:is(:hover,:focus-visible)::before{background:#f5f5f9}
+.rm-buy .rm-qty button:disabled{opacity:.35;cursor:default}
+.rm-buy .rm-qty svg{width:16px;height:16px}
+.rm-buy .rm-qty input{appearance:textfield;width:32px;height:28px;min-width:0;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:center;font-variant-numeric:tabular-nums}
+.rm-buy .rm-qty input::-webkit-inner-spin-button,.rm-buy .rm-qty input::-webkit-outer-spin-button{appearance:none;margin:0}
+.rm-buy .rm-qty input:focus{outline:none;box-shadow:inset 0 0 0 1px #006bff}
+.rm-main .rm-buy a.rm-line__remove{color:#de1212;font-size:14px;line-height:20px;font-weight:500}
+.rm-main .rm-buy a.rm-line__remove:hover{color:#b01111;text-decoration:underline}
+.rm-buy .rm-sum .rm-co-items{display:grid;gap:12px}
+.rm-buy .rm-co-items .rm-line{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:0 12px;font-size:14px;line-height:20px;font-weight:500}
+.rm-buy .rm-co-items .rm-line__img{border-radius:12px;background:#fff}
+
+/* Kupon i iznosi */
+.rm-buy #rm-summary-body{display:grid;gap:24px}
+.rm-buy .rm-voucher{display:flex;gap:12px}
+.rm-buy .rm-voucher input,.rm-buy .rm-fields select{box-sizing:border-box;width:100%;min-width:0;height:48px;margin:0;padding:0 16px;border:1px solid #ddd;border-radius:12px;background-color:#fff;color:inherit;font:400 16px/24px var(--wp--preset--font-family--geist);outline:none;transition:border-color .2s,box-shadow .2s}
+.rm-buy .rm-voucher input:hover{border-color:#A6A6A6}
+.rm-buy .rm-voucher input:focus{border-color:#006bff;box-shadow:0 0 0 1px #006bff}
+.rm-buy .rm-voucher input[aria-invalid=true]{border-color:#c72626;box-shadow:0 0 0 1px #c72626}
+.rm-main .rm-buy .rm-apply{flex:none;height:48px;min-height:48px;padding:0 32px;border:0;border-radius:12px;background:#006bff;color:#fff;font:600 16px/24px var(--wp--preset--font-family--geist);cursor:pointer}
+.rm-main .rm-buy .rm-apply:hover{background:#0057db}
+.rm-buy .rm-coupon__msg{display:block;color:#006bff;font-size:14px;line-height:20px}
+.rm-buy .rm-coupon__msg:not(:empty){padding:6px 8px 0}
+.rm-buy .rm-coupon__msg.is-error{color:#b32121}
+.rm-buy .rm-sum__rows{display:grid;gap:8px;margin:0;padding:0;border:0;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.rm-buy .rm-sum__rows>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rm-buy .rm-sum__rows>div:last-child{margin-top:8px;padding-top:16px;border-top:1px solid #dedee3;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.rm-main .rm-buy a.rm-badge{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 8px;border-radius:20px;background:#dcecff;color:#134280;font-size:12px;line-height:16px;font-weight:400;vertical-align:middle;white-space:nowrap}
+.rm-main .rm-buy a.rm-badge:hover{background:#c7dfff}
+.rm-buy .rm-badge svg{width:13px;height:13px}
+.rm-buy .rm-express:empty{display:none}
+.rm-buy[aria-busy=true] .rm-sum__rows,.rm-main[aria-busy=true] .rm-sum__rows{opacity:.5}
+
+/* Checkout forma */
+.rm-buy .rm-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rm-buy .woocommerce-notices-wrapper:empty{display:none}
+.rm-buy :is(.woocommerce-notices-wrapper,.woocommerce-NoticeGroup){margin-top:24px}
+.rm-buy .rm-co-form>.woocommerce-NoticeGroup{grid-column:1/-1;width:100%;margin:0}
+.rm-buy .rm-co-main{display:grid;gap:24px;min-width:0}
+.rm-buy .rm-xco{display:none;gap:24px}
+.rm-buy .rm-xco:has(#wc-stripe-express-checkout-element:not([style*="display: none"]):not([style*="display:none"])){display:grid}
+.rm-buy .rm-xco #wc-stripe-express-checkout-element{gap:12px!important;margin:0!important}
+.rm-buy .rm-xco #wc-stripe-express-checkout-element>div{min-width:0!important}
+.rm-buy .rm-xco :is(#wc-stripe-express-checkout-button-separator,#wc-stripe-express-checkout__order-attribution-inputs){display:none!important}
+.rm-buy .rm-or{display:flex;align-items:center;gap:12px;color:#626267;font-size:14px;line-height:20px}
+.rm-buy .rm-or::before,.rm-buy .rm-or::after{content:"";flex:1;height:1px;background:#e8e8e8}
+.rm-buy .rm-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;align-items:start}
+.rm-buy .rm-fields .form-row{position:relative;grid-column:1/-1;float:none;width:auto;margin:0;padding:0}
+.rm-buy .rm-fields :is([id$="first_name_field"],[id$="last_name_field"],[id$="state_field"],[id$="postcode_field"]){grid-column:span 1}
+.rm-buy .rm-fields .form-row[style*="display: none"]{display:none}
+.rm-buy .rm-fields .woocommerce-input-wrapper{display:block;width:100%}
+.rm-main .rm-buy .rm-fields .woocommerce-input-wrapper :is(input.input-text,input,select){box-sizing:border-box;width:100%;height:56px;margin:0;padding:21px 19px 5px;border:1px solid #ddd!important;border-radius:14px!important;background-color:#fff;color:#18181a;font:400 16px/24px var(--wp--preset--font-family--geist);box-shadow:none;outline:none;transition:border-color .2s,box-shadow .2s}
+.rm-main .rm-buy .rm-fields .woocommerce-input-wrapper select{appearance:none;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2318181a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.rm-main .rm-buy .rm-fields .woocommerce-input-wrapper :is(input.input-text,input,select):hover{border-color:#A6A6A6!important}
+.rm-main .rm-buy .rm-fields .woocommerce-input-wrapper :is(input.input-text,input,select):focus{border-color:#006bff!important;box-shadow:0 0 0 1px #006bff}
+.rm-buy .rm-fields label{position:absolute;left:20px;right:20px;top:16px;z-index:1;display:block;margin:0;color:rgba(24,24,26,.6);font-size:16px;line-height:24px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform-origin:left top;transition:transform .2s,color .2s}
+.rm-buy .rm-fields label :is(.required,.optional){display:none}
+.rm-buy .rm-fields .is-filled label,.rm-buy .rm-fields .form-row:focus-within label,.rm-buy .rm-fields [id$="country_field"] label{transform:translateY(-12px) scale(.75)}
+.rm-buy .rm-fields .form-row:focus-within label{color:#006bff}
+.rm-buy .rm-fields .form-row:not(.is-filled):not(:focus-within) select{color:transparent}
+.rm-buy .rm-fields [id$="country_field"] .woocommerce-input-wrapper>strong{display:block;box-sizing:border-box;height:56px;padding:25px 19px 5px;border:1px solid #ddd;border-radius:14px;font-weight:400}
+.rm-main .rm-buy .rm-fields :is(.woocommerce-invalid,.has-error) .woocommerce-input-wrapper :is(input.input-text,input,select){border-color:#c72626!important}
+.rm-buy .rm-fields .has-error label{color:#c72626}
+.rm-buy .rm-error{display:block;padding:6px 8px 0;color:#b32121;font-size:14px;line-height:20px}
+
+/* Dostava i plaćanje */
+.rm-buy #rm-ship{display:grid;gap:24px}
+.rm-buy #rm-ship:empty{display:none}
+.rm-buy .rm-co-note{color:#626267}
+.rm-buy .rm-options,.rm-buy #payment ul.payment_methods{display:grid;gap:8px;margin:0;padding:0;border:0}
+.rm-buy #payment ul.payment_methods::before,.rm-buy #payment ul.payment_methods::after{display:none}
+.rm-buy :is(.rm-options li,#payment .wc_payment_method){margin:0;padding:0;list-style:none}
+.rm-buy .rm-choice{display:flex;align-items:center;gap:12px;min-width:0;margin:0;padding:16px;border:1px solid #ddd;border-radius:16px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:border-color .2s}
+.rm-main .rm-buy .rm-choice input{display:block!important;width:18px;height:18px;margin:0!important;flex:none;accent-color:#006bff}
+.rm-buy .rm-choice small{margin-left:auto;text-align:right;color:#626267;font-size:14px;line-height:20px;font-weight:400}
+.rm-buy .rm-choice:has(:checked){background:#f1f6ff;border-color:#006bff}
+.rm-buy #payment{background:none;border-radius:0}
+.rm-buy #payment div.payment_box{margin:16px 0 8px;padding:0;background:none;font-size:14px;line-height:20px;color:#626267}
+.rm-buy #payment div.payment_box::before{display:none}
+.rm-buy #payment :is(fieldset,.wc-stripe-upe-element){margin:0;padding:0;border:0;background:none}
+.rm-buy #payment .form-row.place-order{margin:0;padding:0}
+.rm-buy .woocommerce-terms-and-conditions-wrapper{font-size:14px;line-height:20px;color:#626267}
+
+/* Prazna korpa i neuspelo plaćanje */
+.rm-buy .rm-center{display:grid;gap:24px;width:min(520px,100% - 32px);margin:56px auto;text-align:center;justify-items:center}
+.rm-buy .rm-center h1{font-size:32px;line-height:36px;text-align:center}
+.rm-buy .rm-center p{margin:8px auto 0;max-width:420px;color:rgba(24,24,26,.82);text-wrap:balance}
+.rm-buy .rm-status{display:grid;place-items:center;width:64px;height:64px;margin-bottom:-8px;border-radius:50%;background:#edf4ff;color:#006bff}
+.rm-buy .rm-status svg{width:30px;height:30px;stroke-width:1.7}
+.rm-buy .rm-center--failed .rm-status{background:#fff0ee;color:#c73a31}
+.rm-main .rm-buy .rm-center .rm-pill{width:auto}
+
+@media (max-width:1599px){.rm-buy h1{font-size:32px;line-height:36px}.rm-buy h2{font-size:24px;line-height:28px}}
+@media (max-width:1279px){.rm-buy .rm-layout{gap:40px}.rm-buy .rm-sum{padding:24px}}
+@media (min-width:768px){
+.rm-buy .rm-co-items .rm-line{align-items:start}
+.rm-buy .rm-co-items .rm-line__price{margin-top:12px}
+}
+@media (max-width:1023px){
+.rm-buy .rm-wrap{width:min(100% - 48px,640px);max-width:640px}
+.rm-buy .rm-lines .rm-line{font-size:16px;line-height:24px}
+.rm-buy .rm-layout{grid-template-columns:minmax(0,1fr)}
+.rm-buy .rm-sum{position:static}
+.rm-buy h1{font-size:28px;line-height:32px}
+.rm-buy h2{font-size:21px;line-height:26px}
+}
+@media (max-width:767px){
+.rm-main.rm-cart,.rm-main.rm-co:has(.rm-buy){padding:40px 0 64px}
+.rm-buy .rm-wrap{width:calc(100% - 32px)}
+.rm-buy h1{font-size:24px;line-height:28px}
+.rm-buy h2{font-size:19px;line-height:24px}
+.rm-buy .rm-layout{margin-top:24px;gap:32px}
+.rm-buy .rm-lines .rm-line{grid-template-columns:60px minmax(0,1fr) auto;gap:12px;font-size:14px;line-height:20px;font-weight:500}
+.rm-buy .rm-lines .rm-line__img{grid-row:1}
+.rm-buy .rm-sum{padding:20px;gap:20px}
+.rm-buy #rm-summary-body{gap:20px}
+.rm-buy .rm-center h1{font-size:28px;line-height:32px}
+.rm-buy .rm-center{margin:32px auto}
+.rm-buy .rm-fields{gap:12px}
+.rm-buy .rm-co-main{gap:16px}
+.rm-buy .rm-xco,.rm-buy #rm-ship{gap:16px}
+.rm-buy .rm-apply{padding:0 20px}
+.rm-main .rm-buy .rm-apply{padding:0 20px}
+.rm-buy .rm-choice{padding:14px 12px;gap:8px}
+.rm-buy .rm-choice small{font-size:12px;line-height:16px}
+}
+@media (max-width:380px){
+.rm-buy .rm-lines .rm-line,.rm-buy .rm-co-items .rm-line{grid-template-columns:48px minmax(0,1fr);row-gap:6px}
+.rm-buy .rm-line__price{grid-column:2}
+.rm-buy .rm-fields{grid-template-columns:1fr}
+.rm-buy .rm-fields .form-row{grid-column:1!important}
+}
+
+/* Slika u korpi: cela, sa belinom kao u dizajnu. */
+.rm-buy .rm-line__img{display:flex;align-items:center;justify-content:center}
+.rm-buy .rm-line__img img{width:62%;height:62%;max-width:none;object-fit:contain}
+/* Potvrda brisanja (dizajnerov #remove-item). */
+#rm-remove{width:min(496px,calc(100% - 32px));max-height:90svh;margin:auto;padding:28px;box-sizing:border-box;background:#fff;color:#18181a;border:1px solid #ddd;border-radius:24px;box-shadow:0 32px 120px #0002}
+#rm-remove::backdrop{background:#05091294;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html:has(#rm-remove[open]){overflow:hidden}
+#rm-remove .rm-remove__head,#rm-remove .rm-remove__actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#rm-remove .rm-remove__head span,#rm-remove .rm-remove__head button{display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+#rm-remove .rm-remove__head span{background:#ebf4ff;cursor:default}
+#rm-remove .rm-remove__head svg{width:24px;height:24px;stroke-width:1.6}
+#rm-remove .rm-remove__head button svg{width:16px;height:16px;stroke-width:3}
+#rm-remove h2{margin:24px 0 12px;font:600 24px/28px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.03em}
+#rm-remove p{margin:0;font:400 16px/24px "Geist RM",Geist,Arial,sans-serif;color:#626267}
+#rm-remove .rm-remove__actions{margin-top:24px}
+@media (max-width:767px){#rm-remove{padding:20px}#rm-remove h2{font-size:21px;line-height:26px}}
+#rm-remove .rm-remove__actions button{flex:1;height:48px;margin:0;padding:0;border:1.5px solid #111;border-radius:99px;background:#fff;color:#111;font:500 16px/24px "Geist RM",Geist,Arial,sans-serif;cursor:pointer}
+#rm-remove .rm-remove__actions [data-confirm]{background:#111;color:#fff}
+@media(hover:hover){#rm-remove .rm-remove__head button:hover,#rm-remove .rm-remove__actions button:hover{background:#f5f5f9}#rm-remove .rm-remove__actions [data-confirm]:hover{background:#333;border-color:#333}}
+/* Dizajnerove slike imaju belu pozadinu, pa se siva kocka iza uređaja ne vidi. */
+.rm-buy .rm-line__img{background:#fff}
+/* Uređaj skaliran po stvarnim ivicama (inc/cart.php, rmg_line_image). */
+.rm-buy .rm-line__img{position:relative}
+.rm-buy .rm-line__img img.rm-fit{position:absolute;max-width:none;max-height:none;margin:0;object-fit:contain}
+
+/* Prelazi na hover i klik kao u dizajnu (base.css: svako dugme i link). */
+.rm-buy a,.rm-buy button,#rm-remove button{transition:background .28s,color .28s,opacity .28s,transform .32s cubic-bezier(.22,.78,.24,1)}
+.rm-buy a:active,.rm-buy button:active,#rm-remove button:active{transform:scale(.965)}
+@media (prefers-reduced-motion:reduce){.rm-buy a,.rm-buy button,#rm-remove button{transition-duration:0s}}
+
+/* WooCommerce fokusira poruku o grešci; bez tamnog okvira oko nje. */
+.rm-buy .woocommerce-NoticeGroup [tabindex]:focus{outline:none}
+.rm-center--failed .rm-link{font-size:16px;line-height:24px}
+@media(max-width:380px){.rm-buy .rm-voucher input{padding:0 10px;font-size:14px}}
+/* Stanja 1:1 sa dizajnom. */
+@media(hover:hover){.rm-buy .rm-choice:hover:has(input:enabled:not(:checked)){border-color:#A6A6A6}}
+.rm-main .rm-buy .rm-apply:active{background:#003da6}
+.rm-buy .rm-qty button:active::before{background:#e8e8e8}
+.rm-main :is(button,a,input[type=radio],input[type=checkbox]):focus-visible,#rm-remove button:focus-visible{outline:3px solid #006bff;outline-offset:4px}
+
+.rm-main .rm-buy a.rm-link--m,.rm-main a.rm-link.rm-link--m{display:block;width:100%;text-align:center}
+#rm-remove .rm-remove__actions [data-close]{background:transparent;color:#18181a}
+#rm-remove .rm-remove__actions [data-close]:hover{background:#f5f5f9}

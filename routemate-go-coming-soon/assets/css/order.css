@@ -1,0 +1,92 @@
+/* Order details (Figma 184:12289) */
+.rm-ocard{box-sizing:border-box;width:358px;max-width:100%;padding:23px 25px 21px;background:#fff;color:#18181a;border-radius:24px;text-align:left}
+dialog.rm-ocard{max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);margin:auto;border:0;box-shadow:0 14px 40px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08)}
+.rm-ocard--page{margin:0 auto;border:1px solid #e8e8ee}
+.rm-ocard h2,.rm-ocard p,.rm-ocard ul,.rm-ocard dl,.rm-ocard dd,.rm-ocard li{margin:0;padding:0;list-style:none}
+.rm-ocard__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.rm-ocard h2{margin-top:-2px;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+.rm-ocard .rm-ocard__x{width:36px;height:36px;margin-right:-6px;padding:0;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#18181a}
+.rm-ocard .rm-ocard__no{margin-top:12px;color:#676767;font-size:16px;line-height:24px}
+.rm-ocard .rm-ocard__items{display:grid;gap:12px;margin-top:12px}
+.rm-ocard .rm-ocard__items li{display:flex;align-items:center;gap:12px;min-height:60px;font-size:16px;line-height:24px}
+.rm-ocard__img{flex:none;width:60px;height:60px}
+.rm-ocard__img img{display:block;width:100%;height:100%;object-fit:contain}
+.rm-ocard__name{flex:1;min-width:0;display:grid}
+.rm-ocard__name b{font-weight:500}
+.rm-ocard__name span{color:#676767;font-size:14px;line-height:24px}
+.rm-ocard__items li>b{font-weight:500}
+.rm-ocard .rm-ocard__totals{display:grid;gap:6px;margin-top:12px;padding-top:8px;font-size:14px;line-height:20px}
+.rm-ocard__totals div{display:flex;justify-content:space-between;gap:12px}
+.rm-ocard__totals dt{color:#676767;font-weight:400}
+.rm-ocard__totals .rm-ocard__total{font-size:16px;line-height:28px;font-weight:600}
+.rm-ocard__total dt{color:#18181a;font-weight:600}
+.rm-ocard__next{margin-top:12px;padding:6px 0 2px;font-size:14px;line-height:20px}
+.rm-ocard .rm-ocard__next p{margin-top:3px;color:#676767}
+.rm-ocard .rm-ocard__btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:48px;margin-top:12px;border:0;border-radius:999px;background:#006bff;color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.rm-ocard .rm-ocard__info{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #e8e8ee;font-size:14px;line-height:20px}
+.rm-ocard__info div{display:flex;justify-content:space-between;gap:16px}
+.rm-ocard__info dt{flex:none;color:#676767;font-weight:400}
+.rm-ocard__info dd{min-width:0;text-align:right;overflow-wrap:anywhere}
+.rm-ocard__notes{max-width:358px;margin:16px auto 0;color:#676767;font-size:14px}
+/* Stranica porudžbine: samo kartica, na sredini. */
+.woocommerce-view-order .rm-page>h1,.woocommerce-view-order .woocommerce-MyAccount-navigation{display:none}
+.woocommerce-view-order .rm-page .woocommerce-MyAccount-content{float:none;width:100%}
+.rm-order:focus{outline:none}
+.rm-ocard .rm-ocard__x:focus-visible{border-radius:999px;outline:2px solid #006bff;outline-offset:0}
+
+/* Prozor "Order details" po dizajnerovom HTML fajlu. */
+.rm-om{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 32px));max-width:520px;height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:40px;border:0;border-radius:24px;corner-shape:superellipse(1.6);background:#fff;color:#18181a;box-shadow:0 12px 40px rgba(24,24,26,.12),0 2px 8px rgba(24,24,26,.05);text-align:left;overflow:hidden;overscroll-behavior:contain;flex-direction:column;gap:24px;font:400 16px/24px var(--wp--preset--font-family--geist);font-variant-numeric:tabular-nums}
+.rm-om[open]{display:flex;animation:rm-om-in .3s ease-out both}
+.rm-om::backdrop{background:rgba(24,24,26,.24);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:rm-om-in .3s ease-out both}
+.rm-om.closing,.rm-om.closing::backdrop{animation:rm-om-out .3s ease-out both}
+@keyframes rm-om-in{from{opacity:0}to{opacity:1}}
+@keyframes rm-om-out{from{opacity:1}to{opacity:0}}
+.rm-om :is(h2,h3,p,ul,li){margin:0;padding:0;list-style:none}
+.rm-om svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.rm-om__head{display:grid;gap:8px;flex:none}
+.rm-om__row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rm-om h2{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.03em}
+.rm-om button{min-height:0;margin:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.rm-om button:focus-visible{outline:2px solid #006bff;outline-offset:2px}
+.rm-om .rm-om__x{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:0;border-radius:50%}
+.rm-om .rm-om__x:hover{background:#f5f5f9}
+.rm-om .rm-om__x:active{background:#e8e8e8}
+.rm-om .rm-om__copy{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:0;color:#61616a;font-size:14px;line-height:20px;font-weight:500}
+.rm-om .rm-om__copy:hover{color:#006bff}
+.rm-om__copy svg{width:16px!important;height:16px!important}
+.rm-om__scroll{display:flex;flex-direction:column;gap:24px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.rm-om__scroll>*{flex:none}
+.rm-om .rm-om__items{display:grid;gap:12px}
+.rm-om__items li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:12px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.02em}
+.rm-om__items li>div{display:grid;gap:4px;overflow-wrap:anywhere}
+.rm-om .rm-om__items img{box-sizing:border-box;width:60px;height:60px;padding:6px;object-fit:contain;border-radius:12px;background:#fff}
+.rm-om .rm-om__items img.is-small{padding:13px}
+.rm-om__items small{color:#61616a;font-size:14px;line-height:20px;font-weight:400;letter-spacing:0}
+.rm-om__costs{display:grid;gap:6px;border-top:1px solid #e8e8e8;padding-top:16px;color:#61616a;font-size:14px;line-height:20px}
+.rm-om__costs .rm-om__row:last-child{margin-top:6px;border-top:1px solid #e8e8e8;padding-top:12px;color:#18181a;font-size:18px;line-height:24px;font-weight:600}
+.rm-om__note{display:flex;gap:12px;border-radius:16px;background:#f3f7ff;padding:16px}
+.rm-om__note>svg{margin-top:2px;color:#006bff}
+.rm-om h3{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.03em}
+.rm-om__note p{margin-top:4px;color:#505666;font-size:14px;line-height:20px}
+.rm-om .rm-om__done{flex:none;width:100%;height:48px;border-radius:999px;background:#006bff;color:#fff;font-size:16px;line-height:24px;font-weight:600}
+.rm-om .rm-om__done:hover{background:#0057db}
+@media (max-width:767px){
+.rm-om{padding:24px}
+.rm-om h2{font-size:28px;line-height:32px}
+.rm-om__items li{font-size:14px;line-height:20px}
+}
+@media (max-width:359px){
+.rm-om__items li{grid-template-columns:60px 1fr;row-gap:4px}
+.rm-om__items li>span{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.rm-om[open],.rm-om::backdrop,.rm-om.closing::backdrop{animation:none}}
+
+/* Prelazi na hover i klik kao u dizajnu (base.css: svako dugme i link). */
+.rm-om button{transition:background .28s,color .28s,opacity .28s,transform .32s cubic-bezier(.22,.78,.24,1)}
+.rm-om button:active{transform:scale(.965)}
+@media (prefers-reduced-motion:reduce){.rm-om button{transition-duration:0s}}
+
+/* Klik i prelaz kao u dizajnu. */
+.rm-om .rm-om__done:active{background:#003da6}
+.rm-main .rm-btn[data-open-order]{transition:background .28s,color .28s,opacity .28s,transform .32s cubic-bezier(.22,.78,.24,1)}
+.rm-main .rm-btn[data-open-order]:active{background:#003da6;transform:scale(.965)}

@@ -1,0 +1,79 @@
+/* Potvrda porudžbine. Forma i neuspelo plaćanje su u purchase.css. */
+.rm-main.rm-co{box-sizing:border-box}
+.rm-co>*{max-width:none}
+.rm-main.rm-co h1,.rm-co h2,.rm-co h3,.rm-co p,.rm-co ul,.rm-co dl,.rm-co dd{margin:0;padding:0}
+/* Potvrda i neuspelo plaćanje */
+.rm-main.rm-co:has(.rm-result){display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:88px}
+.rm-result{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rm-result__art{display:block;width:1210px;max-width:100%;height:auto}
+.rm-result__icon{display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:999px;background:#f5f5f9;color:#e0101c}
+.rm-result--failed h1{margin-top:18px!important;font-size:36px;line-height:44px;font-weight:600;letter-spacing:-.04em}
+.rm-co .rm-result--failed p{margin-top:10px;color:#676767;font-size:16px;line-height:24px}
+.rm-result__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+.rm-main .rm-btn.rm-btn--line{border:1px solid #111;background:#fff;color:#18181a}
+
+@media (max-width:699px){
+	.rm-main.rm-co:has(.rm-result){padding:48px 16px 72px}
+	.rm-result__art{width:170%;max-width:none;margin:0 -35%}
+	.rm-main.rm-co:has(.rm-result){overflow:hidden}
+}
+
+/* Animacija na potvrdi (dizajnerov fajl "Order Confirmed Motion") */
+.rm-orbit{width:min(1080px,100%,126vh);height:clamp(300px,41svh,490px);position:relative;flex:none;align-self:center;z-index:1;isolation:isolate;pointer-events:none}
+.rm-orbit:before{content:"";position:absolute;inset:-4% -20% -10%;background:radial-gradient(ellipse 45% 48% at 50% 58%,#deecffbf 0%,#e9f3ff91 47%,#f3f8ff66 72%,transparent 100%);z-index:-2}
+.rm-orbit canvas{position:absolute;inset:0;width:100%;height:100%}
+.rm-orbit__item{position:absolute;left:50%;top:0;transform-origin:center;will-change:transform,opacity;opacity:0;backface-visibility:hidden}
+.rm-orbit__item img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+@media (max-height:800px) and (min-width:701px){.rm-orbit{height:clamp(266px,39svh,312px)}}
+@media (max-width:700px){.rm-orbit{width:100%;height:clamp(226px,61vw,320px)}.rm-orbit:before{inset:-8% -33%}}
+
+/* Stranica "Order confirmed" 1:1 po dizajnerovom HTML fajlu */
+.rm-main.rm-co:has(.rm-result--ok){max-width:none;padding:clamp(18px,3.2vh,50px) 0 clamp(46px,7.8vh,116px)}
+.rm-result--ok{width:100%;overflow-x:clip;isolation:isolate;color:#111}
+.rm-result--ok>:not(.rm-orbit):not(.rm-result__art){position:relative;z-index:2}
+.rm-result__check{display:grid;place-items:center;flex:none;width:64px;height:64px;margin:0 auto clamp(14px,2.2vh,24px);border-radius:100%;background:#eaf3ff;color:#006bff}
+.rm-result__check svg{display:block;width:42px;height:42px}
+.rm-result__check path{stroke-dasharray:41;stroke-dashoffset:0}
+.rm-co .rm-result--ok h1{margin:0;padding:0 22px;font-size:clamp(42px,4.3vw,68px);line-height:1.08;letter-spacing:-.056em;font-weight:620}
+.rm-co .rm-result--ok .rm-result__lead{margin:12px auto 0;padding:0 22px;font-size:clamp(18px,1.5vw,22px);line-height:1.42;letter-spacing:-.028em;color:#575962;text-wrap:balance}
+.rm-co .rm-result--ok .rm-result__receipt{display:flex;align-items:center;justify-content:center;gap:13px;margin:-2px 0 0;padding:0 22px;font-size:18px;line-height:1.4;letter-spacing:-.035em;font-weight:570;font-variant-numeric:tabular-nums}
+.rm-result--ok .rm-result__receipt b{font-weight:600}
+.rm-result--ok .rm-result__receipt i{width:4px;height:4px;border-radius:50%;background:#a3a7b1}
+.rm-result--ok .rm-result__receipt>span{color:#656771;font-weight:440}
+.rm-co .rm-result--ok .rm-result__note{margin:9px auto 24px;padding:0 22px;color:#61616a;font-size:16px;letter-spacing:-.018em;text-wrap:balance}
+.rm-main .rm-result--ok .rm-btn{min-height:52px;margin:0;padding:0 28px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:normal;background:#006bff;transition:background-color .22s,transform .22s}
+.rm-main .rm-result--ok .rm-btn:hover{background:#0057db}
+.rm-main .rm-result--ok .rm-btn:active{transform:scale(.97)}
+.is-running .rm-result__check{animation:rm-pop .85s cubic-bezier(.21,1.38,.34,1) both}
+.is-running .rm-result__check path{animation:rm-draw .53s .14s cubic-bezier(.45,0,.22,1) both}
+.is-running .rm-result__check:before,.is-running .rm-result__check:after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #006bff70;animation:rm-pulse 1.65s .12s ease-out both}
+.is-running .rm-result__check:after{animation-delay:.34s}
+.rm-result__check{position:relative}
+@keyframes rm-pop{from{transform:scale(.68);opacity:.3}}
+@keyframes rm-pulse{from{opacity:0;transform:scale(.75)}20%{opacity:.6}to{opacity:0;transform:scale(1.85)}}
+@keyframes rm-draw{from{stroke-dashoffset:41}}
+@media (max-height:800px) and (min-width:701px){
+.rm-main.rm-co:has(.rm-result--ok){padding:12px 0 32px}
+.rm-result__check{width:54px;height:54px;margin-bottom:13px}.rm-result__check svg{width:36px;height:36px}
+.rm-co .rm-result--ok h1{font-size:clamp(42px,4vw,54px)}
+.rm-co .rm-result--ok .rm-result__lead{margin-top:9px;font-size:19px}
+.rm-co .rm-result--ok .rm-result__note{margin:7px auto 18px}
+}
+@media (max-width:700px){
+.rm-main.rm-co:has(.rm-result--ok){padding:24px 0 52px}
+.rm-result__check{width:58px;height:58px;margin-bottom:19px}.rm-result__check svg{width:38px;height:38px}
+.rm-co .rm-result--ok h1{padding:0 16px;font-size:clamp(32px,10.1vw,50px);letter-spacing:-.048em}
+.rm-co .rm-result--ok .rm-result__lead{box-sizing:border-box;max-width:377px;padding:0 16px;font-size:18px}
+.rm-co .rm-result--ok .rm-result__receipt{padding:0 16px;gap:10px;font-size:16px}
+.rm-co .rm-result--ok .rm-result__note{box-sizing:border-box;max-width:367px;padding:0 16px;margin:12px auto 24px;line-height:1.48}
+.rm-main .rm-result--ok .rm-btn{min-height:52px}
+}
+@media (max-width:380px){.rm-co .rm-result--ok .rm-result__receipt{gap:8px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.rm-result__check,.rm-result__check *,.rm-result__check:before,.rm-result__check:after{animation:none!important}}
+
+.rm-main .rm-result--ok,.rm-main .rm-result--ok :is(h1,.rm-result__receipt){color:#18181a}
+
+/* Prelazi na hover i klik kao u dizajnu (base.css: svako dugme i link). */
+.rm-main .rm-result a,.rm-main .rm-result button{transition:background .28s,color .28s,opacity .28s,transform .32s cubic-bezier(.22,.78,.24,1)}
+.rm-main .rm-result a:active,.rm-main .rm-result button:active{transform:scale(.965)}
+@media (prefers-reduced-motion:reduce){.rm-main .rm-result a,.rm-main .rm-result button{transition-duration:0s}}

@@ -1,0 +1,549 @@
+{
+ "icons": {
+  "cart": "M2 3h2l2.4 12h12.8L22 6H5M6.4 15Q4 15 4 17Q4 18.6 6.5 18.6H19M10.1 20.1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0 M19.9 20.1a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
+  "menu": "M3 5h18M3 12h18M3 19h18",
+  "close": "M5 5l14 14M19 5L5 19",
+  "prev": "M14.5 5L7.5 12l7 7",
+  "next": "M9.5 5l7 7-7 7",
+  "pause": "M9 5v14M15 5v14",
+  "play": "M7 4l12 8-12 8z",
+  "plus": "M5 12h14M12 5v14",
+  "minus": "M5 12h14",
+  "shield": "M12 2c3 2 6 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5c3 0 6-1 9-3ZM8.5 11.7l2.5 2.5 5-5",
+  "truck": "M2 16.5V6a2 2 0 0 1 2-2h10v13H8m-5 0H2 M14 8h4.5l3.5 5v4h-2.5M14 17h1 M8.2 17.5a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0M19.5 17.5a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0",
+  "support": "M3 13v-2a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3M3 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-.5A1.5 1.5 0 0 1 3 16.5ZM21 11h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1M11 21h2",
+  "vehicles": "M4 10l2.1-5a2 2 0 0 1 1.8-1h8.2a2 2 0 0 1 1.8 1L20 10m-16 0h16l1.5 2v6H2.5v-6L4 10Zm1 8v2m14-2v2M6 14h2m8 0h2M2 9h2m16 0h2",
+  "kids": "M9 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1m-5 0h4a6 6 0 0 1 6 6v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a6 6 0 0 1 6-6ZM8 21v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6M10 9h4M9 16h6",
+  "pets": "M12 11c-2.5 0-3.6 2.5-5.4 4.5C4 18.5 6 22 9 21c2-.6 4-.6 6 0 3 1 5-2.5 2.4-5.5C15.6 13.5 14.5 11 12 11ZM6 10a2 2.5 -20 1 1-4 1 2 2.5 -20 1 1 4-1ZM22 11a2 2.5 20 1 1-4-1 2 2.5 20 1 1 4 1M11 5.5a2 2.7 0 1 1-4 0 2 2.7 0 1 1 4 0M17 5.5a2 2.7 0 1 1-4 0 2 2.7 0 1 1 4 0",
+  "tick": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7",
+  "expand": "M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7",
+  "h-live": "M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0",
+  "h-zone": "M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0",
+  "h-battery": "M4 6h14q2 0 2 2v8q0 2-2 2H4q-2 0-2-2V8q0-2 2-2m19 4v4M6 10v4m4-4v4m4-4v4",
+  "h-water": "M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2M9 15q0 2 2 3",
+  "h-magnet": "M4 11V3h5v8a3 3 0 0 0 6 0V3h5v8a8 8 0 1 1-16 0M4 7h5m6 0h5",
+  "h-phone": "M6 3h12v18H6zM11 18h2M2 2l20 20",
+  "h-share": "M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 11l6-5M9 13l6 5",
+  "h-signal": "M4 20v-3m5 3v-7m5 7V9m5 11V4",
+  "h-pulse": "M2 12h5l3-9 4 18 3-9h5",
+  "h-history": "M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l4 2",
+  "h-paw": "M12 11c-2.5 0-3.6 2.5-5.4 4.5C4 18.5 6 22 9 21c2-.6 4-.6 6 0 3 1 5-2.5 2.4-5.5C15.6 13.5 14.5 11 12 11ZM6 10a2 2.5 -20 1 1-4 1 2 2.5 -20 1 1 4-1ZM22 11a2 2.5 20 1 1-4-1 2 2.5 20 1 1 4 1M11 5.5a2 2.7 0 1 1-4 0 2 2.7 0 1 1 4 0M17 5.5a2 2.7 0 1 1-4 0 2 2.7 0 1 1 4 0",
+  "spec-dim": "M12 2 3 7v10l9 5 9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5"
+ },
+ "copy": [
+  {
+   "title": "Magnetic GPS Tracker for Vehicles",
+   "description": "Check your vehicle's location anytime and get an alert on your phone if it moves unexpectedly. The built-in magnet holds the tracker in place, so setup takes seconds with no wiring or tools.",
+   "highlights": [
+    "Real-time GPS tracking",
+    "Geofence alerts",
+    "Up to 30 days per charge",
+    "IP67 water and dust resistance",
+    "Powerful magnetic mount"
+   ],
+   "features": [
+    [
+     "See your vehicle's location in real time",
+     "Open the RouteMate GO app to see where your vehicle is parked or follow it on a live map, even from hundreds of miles away."
+    ],
+    [
+     "Take your tracking abroad",
+     "The built-in SIM works across the US and Europe, so the tracker stays connected when you drive across a border."
+    ],
+    [
+     "Know when your vehicle arrives or leaves",
+     "Draw a virtual boundary around your home, your workplace or any other location. Your phone gets an alert whenever your vehicle enters or leaves that area."
+    ],
+    [
+     "Look back at every trip",
+     "See the route your vehicle took, where it stopped and how long it stayed. The app keeps your trip history for up to six months."
+    ]
+   ],
+   "cases": [
+    [
+     "VEHICLE SECURITY",
+     "Keep an eye on your car while you're away",
+     "You've left your car at the airport for a week. A few days into your trip, you start to wonder whether it's still where you parked it. Open RouteMate GO and you'll see it's still in its spot.",
+     "If your car starts moving unexpectedly, you'll get an alert on your phone. If it's stolen, you can share its current location and recent movements with the police to help get it back.",
+     "Long-term and airport parking",
+     "Vehicles you don't drive every day",
+     "Cars parked on the street overnight"
+    ],
+    [
+     "FAMILY & TEEN DRIVERS",
+     "Stay connected when someone else has the keys",
+     "Your teenager just started driving to school on their own. You want to know they made it, but you'd rather not call while they're behind the wheel.",
+     "Set up an arrival alert for the school, and RouteMate GO will tell you when they get there. You can do the same for a family member on a long road trip or a friend borrowing your car.",
+     "First solo drives for teen drivers",
+     "Lending your car to friends or family",
+     "Long-distance road trips"
+    ]
+   ],
+   "specs": [
+    [
+     "Battery & Power",
+     [
+      [
+       "Built-in battery",
+       "Yes"
+      ],
+      [
+       "Battery type",
+       "Rechargeable lithium battery"
+      ],
+      [
+       "Battery capacity",
+       "7500 mAh"
+      ],
+      [
+       "Battery life",
+       "Up to 30 days"
+      ],
+      [
+       "Voltage",
+       "5 V"
+      ]
+     ]
+    ],
+    [
+     "Connectivity",
+     [
+      [
+       "SIM card",
+       "nano SIM"
+      ],
+      [
+       "Network",
+       "4G"
+      ]
+     ]
+    ],
+    [
+     "GPS & Tracking",
+     [
+      [
+       "Geofence",
+       "Yes"
+      ],
+      [
+       "Motion detection",
+       "Yes"
+      ],
+      [
+       "GPS accuracy",
+       "Within 16 ft"
+      ],
+      [
+       "Mobile app",
+       "RouteMate GO for iOS and Android"
+      ]
+     ]
+    ],
+    [
+     "Design & Durability",
+     [
+      [
+       "Water and dust resistance",
+       "IP67"
+      ],
+      [
+       "Magnetic mount",
+       "Built-in"
+      ],
+      [
+       "Operating temperature",
+       "-4°F to 167°F"
+      ],
+      [
+       "Color",
+       "Black"
+      ]
+     ]
+    ],
+    [
+     "Dimensions",
+     [
+      [
+       "Length",
+       "3.7 in"
+      ],
+      [
+       "Width",
+       "2.8 in"
+      ],
+      [
+       "Height",
+       "1.3 in"
+      ]
+     ]
+    ]
+   ],
+   "faq": [
+    [
+     "Do I need to buy a separate SIM card?",
+     "No. Your tracker comes with a SIM card already installed. Your subscription includes the cellular data needed for GPS tracking, so you don't need a separate data plan."
+    ],
+    [
+     "Does the GPS tracker work outside the US?",
+     "The built-in international SIM card lets you track your vehicle anywhere in the US and Europe where supported cellular coverage is available."
+    ],
+    [
+     "How long does the battery last on a single charge?",
+     "The rechargeable 7,500 mAh battery lasts up to 30 days on a single charge. Actual battery life depends on how often your vehicle moves and how often the tracker updates its location. The app notifies you when the battery is running low."
+    ],
+    [
+     "Where should I place the GPS tracker in my car?",
+     "Put it in the glove compartment, in a door pocket or under a seat, or attach it to a metal surface with the built-in magnet. It takes seconds to install, and you can easily move it to another vehicle."
+    ],
+    [
+     "Is the GPS tracker waterproof?",
+     "The tracker has an IP67 rating, so it's protected against dust and short periods underwater. It's built to handle rain, snow and road spray in everyday use."
+    ],
+    [
+     "Can multiple people track the same vehicle?",
+     "You can sign in to the same RouteMate GO account on multiple phones, so family members can check the vehicle's location from their own devices."
+    ]
+   ]
+  },
+  {
+   "title": "GPS Tracker for Kids",
+   "description": "Give your child more freedom without giving them a smartphone. See their location in real time and get notified when they arrive at school or make it home.",
+   "highlights": [
+    "Real-time GPS tracking",
+    "Arrival and departure alerts",
+    "No smartphone needed for kids",
+    "Family location sharing",
+    "Nationwide coverage"
+   ],
+   "features": [
+    [
+     "See where your child is throughout the day",
+     "See your child’s current location on a live map and check when it was last updated."
+    ],
+    [
+     "Get notified when they arrive or leave",
+     "Set up a safe zone around your child's school or any other place they visit regularly. You'll get a notification whenever they enter or leave that area."
+    ],
+    [
+     "Help is a button press away",
+     "If your child needs you, a press of the SOS button sends an alert to your RouteMate GO app, even if they don't have a phone."
+    ],
+    [
+     "Small enough to go unnoticed",
+     "At just over an ounce, the tracker is light enough for your child to carry all day. Slip it into their backpack or attach it to a keychain."
+    ]
+   ],
+   "cases": [
+    [
+     "LOCATION SHARING FOR THE WHOLE FAMILY",
+     "When they're running late and you haven't heard from them",
+     "School ended 30 minutes ago, and your child would usually be home by now. You check the map and see they're a few blocks away, walking their usual route.",
+     "If someone else is picking them up, they can check the same location on their own phone without calling you for an update.",
+     "Check their last reported location",
+     "See which route they took home",
+     "Share access with family members and caregivers"
+    ],
+    [
+     "GROWING INDEPENDENCE",
+     "The first time they go on their own",
+     "The first time your child asks to walk to a friend's house on their own, saying yes can be harder than you expected. You can set up an arrival alert so you'll know when they get there.",
+     "And if something happens along the way, your child can press the SOS button to send a notification directly to your app.",
+     "Walking to school without a parent",
+     "Visiting friends around the neighborhood",
+     "Playing outside without a smartphone"
+    ]
+   ],
+   "specs": [
+    [
+     "Battery & Power",
+     [
+      [
+       "Built-in battery",
+       "Yes"
+      ],
+      [
+       "Battery type",
+       "Rechargeable lithium battery"
+      ],
+      [
+       "Battery capacity",
+       "650 mAh"
+      ],
+      [
+       "Battery life",
+       "Up to 4 days per charge"
+      ],
+      [
+       "Voltage",
+       "5 V"
+      ]
+     ]
+    ],
+    [
+     "Connectivity",
+     [
+      [
+       "SIM card",
+       "nano SIM"
+      ],
+      [
+       "Network",
+       "4G"
+      ]
+     ]
+    ],
+    [
+     "GPS & Tracking",
+     [
+      [
+       "Geofence",
+       "Yes"
+      ],
+      [
+       "Motion detection",
+       "Yes"
+      ],
+      [
+       "GPS accuracy",
+       "Within 6.6 ft"
+      ],
+      [
+       "Mobile app",
+       "RouteMate GO for iOS and Android"
+      ]
+     ]
+    ],
+    [
+     "Design & Durability",
+     [
+      [
+       "Water and dust resistance",
+       "IP65"
+      ],
+      [
+       "Operating temperature",
+       "-4°F to 158°F"
+      ],
+      [
+       "Color",
+       "Black"
+      ]
+     ]
+    ],
+    [
+     "Weight & Dimensions",
+     [
+      [
+       "Weight",
+       "1.1 oz"
+      ],
+      [
+       "Length",
+       "1.77 in"
+      ],
+      [
+       "Width",
+       "1.77 in"
+      ],
+      [
+       "Height",
+       "0.67 in"
+      ]
+     ]
+    ]
+   ],
+   "faq": [
+    [
+     "Can I see where my child has been?",
+     "The RouteMate GO app stores up to six months of location history, so you can review previous routes and see where your child stopped along the way."
+    ],
+    [
+     "What are safe zones, and how do they work?",
+     "Safe zones are virtual boundaries you create on the map around familiar places, such as your child's school or a grandparent's house. Whenever the tracker enters or leaves one of these areas, you'll receive a notification on your phone."
+    ],
+    [
+     "Does my child need a phone to use the GPS tracker?",
+     "The tracker has its own SIM card and connects to a 4G cellular network independently. Your child simply carries the device, and you check their location through the RouteMate GO app on your phone."
+    ],
+    [
+     "Can both parents track the same child?",
+     "Both parents can access the same RouteMate GO account from their own phones. You can also share access with grandparents or other trusted caregivers."
+    ],
+    [
+     "Can I track multiple children in the same app?",
+     "Each child needs their own GPS tracker and an active subscription. You can manage all their trackers from a single RouteMate GO account."
+    ],
+    [
+     "How accurate is the GPS tracker?",
+     "Under optimal conditions, the tracker can determine its location within approximately 6.6 feet. Accuracy is generally better outdoors and may vary inside buildings or in areas with limited GPS reception."
+    ]
+   ]
+  },
+  {
+   "title": "GPS Tracker for Dogs and Cats",
+   "description": "Attach the lightweight GPS tracker to your dog’s or cat’s collar to see where they go in real time and get an alert if they wander too far from home.",
+   "highlights": [
+    "Lightweight Collar Attachment",
+    "Real-Time GPS Tracking",
+    "Escape Alerts",
+    "Daily Activity Tracking",
+    "Location History"
+   ],
+   "features": [
+    [
+     "See where your pet is in real time",
+     "When your pet wanders out of sight, open the RouteMate GO app to see their location on the map and which direction they're heading."
+    ],
+    [
+     "Know when they leave the yard",
+     "Set up a virtual fence around your home or any other familiar place to get alerts whenever your pet leaves or returns."
+    ],
+    [
+     "Made for muddy paws and rainy walks",
+     "Weighing just over an ounce, the tracker attaches directly to your pet’s collar and features IP67 protection against water and dust."
+    ],
+    [
+     "Discover their favorite spots",
+     "See how far your pet roams and which places they visit most often with up to six months of location history."
+    ]
+   ],
+   "cases": [
+    [
+     "FINDING A LOST PET",
+     "When you call their name and there's no answer",
+     "You notice the gate is open and your dog is gone. By the time you get outside, they could be halfway down the street or already around the corner.",
+     "Open the RouteMate GO app to see which way they went. You can keep checking their location as you look for them, especially if they're still on the move.",
+     "Slipping through an open gate",
+     "Running off during fireworks or thunderstorms",
+     "Getting lost during a walk or vacation"
+    ],
+    [
+     "EVERYDAY ACTIVITY",
+     "What your pet gets up to while you're away",
+     "You probably know your cat's favorite spot on the couch, but where do they spend their afternoons outside? Their location history might surprise you.",
+     "You can see how far they wander from home and which neighbors they visit most often. If they're out longer than usual, you can check where they are right from your phone.",
+     "Keeping track of an outdoor cat",
+     "Checking on your dog while you're at work",
+     "Getting to know your pet's daily habits"
+    ]
+   ],
+   "specs": [
+    [
+     "Battery & Power",
+     [
+      [
+       "Built-in battery",
+       "Yes"
+      ],
+      [
+       "Battery type",
+       "Rechargeable lithium battery"
+      ],
+      [
+       "Battery capacity",
+       "700 mAh"
+      ],
+      [
+       "Battery life",
+       "Up to 7 days per charge"
+      ],
+      [
+       "Voltage",
+       "5 V"
+      ]
+     ]
+    ],
+    [
+     "Connectivity",
+     [
+      [
+       "SIM Card",
+       "nano SIM"
+      ],
+      [
+       "Network",
+       "4G"
+      ]
+     ]
+    ],
+    [
+     "GPS & Tracking",
+     [
+      [
+       "Geofence",
+       "Yes"
+      ],
+      [
+       "Motion detection",
+       "Yes"
+      ],
+      [
+       "GPS accuracy",
+       "Within 16.4 ft"
+      ],
+      [
+       "Mobile app",
+       "RouteMate GO for iOS and Android"
+      ]
+     ]
+    ],
+    [
+     "Design & Durability",
+     [
+      [
+       "Water and dust resistance",
+       "IP67"
+      ],
+      [
+       "Operating temperature",
+       "-4°F to 167°F"
+      ],
+      [
+       "Color",
+       "Green"
+      ]
+     ]
+    ],
+    [
+     "Weight & Dimensions",
+     [
+      [
+       "Weight",
+       "1.13 oz"
+      ],
+      [
+       "Length",
+       "2.52 in"
+      ],
+      [
+       "Width",
+       "1.14 in"
+      ],
+      [
+       "Height",
+       "0.73 in"
+      ]
+     ]
+    ]
+   ],
+   "faq": [
+    [
+     "What's the difference between a GPS tracker and a microchip?",
+     "A microchip helps identify your pet once someone finds them and takes them to a vet or shelter for scanning. A GPS tracker lets you see your pet's location on your phone while you're still looking for them."
+    ],
+    [
+     "How far away can I track my pet?",
+     "There's no set distance limit between you and your pet. The tracker uses its own cellular connection, so you can check its location from across town or even while you're away on vacation, as long as it has GPS reception and cellular coverage."
+    ],
+    [
+     "How big is the GPS tracker?",
+     "The tracker weighs 1.13 ounces and measures 2.52 × 1.14 × 0.73 inches. It attaches directly to your pet's collar and is designed for everyday wear."
+    ],
+    [
+     "Will the tracker fit my pet's current collar?",
+     "The tracker attaches to most standard collars, so you can keep using the one your pet already wears. For cats, we recommend a breakaway collar that releases if it gets caught on something."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+/* Samo editor sadržaja proizvoda: sekcije redom i u stilu sajta. */
+@font-face{font-family:"Geist RM";src:url("../fonts/geist-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Geist RM";src:url("../fonts/geist-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Geist RM";src:url("../fonts/geist-600.woff2") format("woff2");font-weight:600}
+.editor-styles-wrapper{font-family:"Geist RM",Arial,sans-serif;color:#18181a;background:#fff}
+.rmpe-root{max-width:none!important}
+.rmpe-root .rmpe{box-sizing:border-box;max-width:none!important;margin:0!important;padding:48px max(24px,calc((100% - 900px)/2))}
+.rmpe-root .rmpe>*,.rmpe-root .rmpe-card>*{max-width:none!important;margin:0 0 12px!important}
+.rmpe-root h1{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.035em}
+.rmpe-root h2{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.035em}
+.rmpe-root h3{font-size:18px;line-height:24px;font-weight:600}
+.rmpe-root p,.rmpe-root li{font-size:16px;line-height:24px}
+.rmpe-root .rmpe-card{box-sizing:border-box;margin:0 0 16px!important;padding:20px;border-radius:20px;background:#f4f4f9}
+.rmpe-root img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.rmpe-root .rmpe--photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rmpe-root .rmpe--how{background:#eaf4ff}
+.rmpe-root .rmpe--highlights{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center}
+.rmpe-root .rmpe--features{background:#0b1220;color:#fff}
+.rmpe-root .rmpe--features h2{color:#fff}
+.rmpe-root .rmpe--features .rmpe-card{background:#1c2333;color:#fff}
+.rmpe-root .rmpe--features h3{color:#fff}
+.rmpe-root [class*="-tag"]{color:#006bff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.rmpe-root [class*="-point-"]{padding-left:24px;position:relative}
+.rmpe-root [class*="-point-"]::before{content:"✓";position:absolute;left:4px;color:#006bff}
+@media (max-width:900px){.rmpe-root .rmpe--highlights,.rmpe-root .rmpe--photos{grid-template-columns:1fr}}

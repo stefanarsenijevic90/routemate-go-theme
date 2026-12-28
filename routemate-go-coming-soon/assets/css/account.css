@@ -1,0 +1,86 @@
+/* Nalog – 1:1 po dizajnerovom v216 (account.css + typography.css). */
+.rm-main:has(.rm-auth){box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--rm-header-h) - var(--wp-admin--admin-bar--height,0px));min-height:calc(100svh - var(--rm-header-h) - var(--wp-admin--admin-bar--height,0px));max-width:none;margin:0;padding:80px;background:#f5f5f9}
+.rm-main:has(.rm-auth) :is(h1.wp-block-post-title,.rm-page__title){display:none}
+.rm-main:has(.rm-auth)>*,.rm-main:has(.rm-auth) .wp-block-post-content{max-width:none;width:100%;margin-block:0}
+.rm-auth{display:flex;justify-content:center;width:100%}
+.rm-auth__card{box-sizing:border-box;display:flex;flex-direction:column;gap:24px;width:520px;max-width:100%;padding:40px;border-radius:24px;corner-shape:superellipse(1.6);background:#fff;color:#18181a;text-align:center}
+.rm-auth :is(h1,p){margin:0;padding:0}
+.rm-auth__head{display:flex;flex-direction:column;align-items:center;gap:16px}
+.rm-auth__text{display:flex;flex-direction:column;gap:8px;width:100%}
+.rm-auth__icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e6efff;color:#006bff}
+.rm-auth__icon.is-success{background:#e8f7ed;color:#15803d}
+.rm-auth__icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rm-auth .rm-auth__head h1{font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.03em;text-align:center;text-wrap:balance}
+.rm-auth__head p{font-size:16px;line-height:24px;color:#18181ad1;overflow-wrap:anywhere}
+.rm-auth__form,.rm-auth__actions{display:flex;flex-direction:column;gap:16px;margin:0}
+.rm-auth__actions{gap:24px}
+.rm-auth__form>.rm-btn{margin-top:8px}
+.rm-auth__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+
+.rm-field{position:relative;min-width:0;text-align:left}
+.rm-field input{box-sizing:border-box;display:block;width:100%;height:56px;margin:0;padding:23px 19px 7px;border:1px solid #ddd;border-radius:14px;background:#fff;color:#18181a;font:400 16px/24px var(--wp--preset--font-family--geist);outline:0;transition:border-color .2s,box-shadow .2s}
+.rm-field input[type=password],.rm-field input.is-shown{padding-right:56px}
+@media (hover:hover){.rm-field input:hover{border-color:#a6a6a6}}
+.rm-field input:focus{border-color:#006bff;box-shadow:0 0 0 1px #006bff}
+.rm-field input[aria-invalid="true"]{border-color:#c72626}
+.rm-field input[aria-invalid="true"]:focus{box-shadow:0 0 0 1px #c72626}
+.rm-field label{position:absolute;left:20px;max-width:calc(100% - 40px);margin:0;top:16px;color:#727272;font-size:16px;line-height:24px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:top .2s,font-size .2s,line-height .2s,color .2s}
+.rm-field input:focus+label,.rm-field input:not(:placeholder-shown)+label{top:8px;font-size:12px;line-height:16px;font-weight:500}
+.rm-field input:autofill+label{top:8px;font-size:12px;line-height:16px;font-weight:500}
+.rm-field input:focus:not([aria-invalid="true"])+label{color:#004ec2}
+.rm-field__error{display:block;padding:6px 8px 0;color:#b32121;font-size:14px;line-height:20px}
+.rm-field__error:empty{display:none}
+.rm-field__eye{position:absolute;right:4px;top:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#18181a;cursor:pointer}
+.rm-field__eye:hover{background:#f5f5f9;color:#18181a}
+.rm-field__eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.rm-auth .rm-auth__hint,.rm-auth .rm-auth__legal{font-size:14px;line-height:20px;text-align:left}
+.rm-auth .rm-auth__form .rm-auth__hint{margin:0;color:#18181a99}
+.rm-auth .rm-auth__legal{color:#18181ad1}
+.rm-auth__legal a{color:inherit}
+.rm-main .rm-auth .rm-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:56px;padding:0 32px;border:0;border-radius:999px;background:#006bff;color:#fff;font:600 16px/24px var(--wp--preset--font-family--geist);letter-spacing:0;text-decoration:none;cursor:pointer}
+.rm-main .rm-auth .rm-btn:hover{background:#0057db;color:#fff}
+.rm-main .rm-auth .rm-btn:active{background:#003da6}
+.rm-main .rm-auth--social .rm-auth__form>.rm-btn{min-height:48px}
+.rm-main .rm-auth .rm-btn--line{min-height:48px;border:1.5px solid #18181a;background:#fff;color:#18181a}
+.rm-main .rm-auth .rm-btn--line:hover{background:#f5f5f9;color:#18181a}
+
+.rm-auth__opts{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14px;line-height:20px}
+.rm-auth .rm-auth__check{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;font-size:14px;line-height:20px;white-space:nowrap;cursor:pointer}
+.rm-auth__check input{appearance:none;flex:none;box-sizing:border-box;width:24px;height:24px;margin:0;border:1px solid #18181a99;border-radius:6px;background:#fff;cursor:pointer}
+.rm-auth__check input:checked{border-color:#006bff;background:#006bff}
+.rm-auth__check input:checked::after{content:"";display:block;width:11px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translate(5px,5px) rotate(-45deg)}
+.rm-auth__foot{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0;font-size:14px;line-height:20px;color:#18181ad1;text-align:center}
+.rm-auth .rm-link{padding:0;border:0;background:none;color:#006bff;font:500 14px/20px var(--wp--preset--font-family--geist);text-decoration:none;cursor:pointer}
+.rm-auth .rm-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+.rm-auth :is(.wc-block-components-notice-banner,.woocommerce-error,.woocommerce-message){display:block;margin:0;padding:12px;border:0;border-radius:12px;background:#f5f5f9;color:#18181ad1;font-size:14px;line-height:20px;list-style:none;box-shadow:none;outline:0}
+.rm-auth :is(.wc-block-components-notice-banner.is-error,.woocommerce-error){background:#fdecec;color:#b32121}
+.rm-auth .wc-block-components-notice-banner>svg,.rm-auth :is(.woocommerce-error,.woocommerce-message)::before{display:none}
+.rm-auth .wc-block-components-notice-banner :is(ul,li){margin:0;padding:0;list-style:none}
+.rm-auth .woocommerce-notices-wrapper:empty{display:none}
+
+.rm-auth__social{display:flex;flex-direction:column;gap:12px;margin-top:-12px}
+.rm-auth__or{display:flex;align-items:center;gap:16px;color:#18181a99;font-size:14px;line-height:20px}
+.rm-auth__or::before,.rm-auth__or::after{content:"";flex:1;height:1px;background:#e8e8e8}
+.rm-main .rm-auth .rm-social{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;width:100%;height:48px;padding:0 32px;border:1px solid #ddd;border-radius:99px;background:#fff;color:#18181a;font:500 16px/24px var(--wp--preset--font-family--geist);text-decoration:none;cursor:pointer;transition:border-color .2s}
+@media (hover:hover){.rm-main .rm-auth .rm-social:hover{border-color:#a6a6a6;background:#fff;color:#18181a}}
+.rm-social svg{box-sizing:border-box;flex:none;width:20px;height:20px;padding:1px}
+
+@media (max-width:1023px){.rm-main:has(.rm-auth){padding:80px 24px}}
+@media (max-width:767px){
+.rm-main:has(.rm-auth){padding:48px 16px 64px;background:#fff;min-height:calc(100vh - var(--rm-header-h));min-height:calc(100svh - var(--rm-header-h))}
+.rm-auth__card{padding:0;border-radius:0}
+.rm-auth .rm-auth__head h1{font-size:28px;line-height:32px}
+.rm-auth__opts{gap:6px}
+}
+@media (max-width:350px){.rm-auth__opts{flex-wrap:wrap}.rm-auth__row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rm-field label{transition:none}}
+
+/* Prelazi na hover i klik kao u dizajnu (base.css: svako dugme i link). */
+.rm-auth a,.rm-auth button{transition:background .28s,color .28s,opacity .28s,transform .32s cubic-bezier(.22,.78,.24,1)}
+.rm-auth a:active,.rm-auth button:active{transform:scale(.965)}
+@media (prefers-reduced-motion:reduce){.rm-auth a,.rm-auth button{transition-duration:0s}}
+/* Stanja 1:1 sa dizajnom. */
+.rm-main input[type=checkbox]:focus-visible{outline:3px solid #006bff;outline-offset:4px}
+.rm-main .rm-social:active{transform:none!important}

@@ -1,0 +1,4 @@
+/* Zajednička dugmad i količina (koriste ih potvrda i druge strane); korpa je u purchase.css. */
+.rm-main .rm-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--rm-button-accent-idle);color:#fff;font:600 16px/24px var(--wp--preset--font-family--geist);text-decoration:none;cursor:pointer}
+.rm-main .rm-btn:hover{background:var(--rm-button-accent-hover);color:#fff}
+.rm-main .rm-btn:active{background:var(--rm-button-accent-active)}

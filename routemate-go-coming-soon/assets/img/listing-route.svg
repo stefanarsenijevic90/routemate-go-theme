@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" fill="none">
+<defs>
+<pattern id="blocks" patternUnits="userSpaceOnUse" width="152" height="102">
+<path fill="#dbeafd" d="M0 0h82v47H0zM88 0h64v47H88zM0 53h152v49H0z"/>
+<path stroke="#f8fbff" stroke-width="4" d="M39 0v47m69-47v47M64 53v49m63-49v49"/>
+</pattern>
+<linearGradient id="mist"><stop stop-color="#eaf4ff"/><stop offset=".38" stop-color="#eaf4ff" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect width="720" height="280" fill="white"/>
+<rect width="720" height="280" fill="url(#blocks)"/>
+<path stroke="#c1ddff" stroke-width="34" d="M-20 184L161 3l74-40M660 334 406 80 382-20"/>
+<path stroke="white" stroke-width="14" d="M90 300 241 149h192L598-16M302 312 610 4M160-10l360 360M520-20l216 216M0 88h720M0 243h720"/>
+<rect width="720" height="280" fill="url(#mist)"/>
+<path stroke="white" stroke-width="15" d="M120 224l30-30h185l85-85h129l52-52"/>
+<path stroke="#006bff" stroke-width="8" stroke-linejoin="round" d="M120 224l30-30h185l85-85h129l52-52"/>
+<circle cx="120" cy="224" r="10" stroke="#006bff" stroke-width="6" fill="white"/>
+<circle cx="601" cy="57" r="52" fill="#006bff" opacity=".1"/><circle cx="601" cy="57" r="34" stroke="white" stroke-width="5" fill="#006bff"/>
+<path d="m585 54 30-11-11 30-5-14z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

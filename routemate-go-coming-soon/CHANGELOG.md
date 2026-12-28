@@ -1,0 +1,57 @@
+# Changelog
+
+## 2.6.0
+- Potvrda porudžbine: nova animacija iz dizajnerovog fajla (uređaji staju jedan po jedan).
+
+## 2.5.1
+- Popup „Your included plan“ (39:8999), pozicije orbite i mere „Order details“ po Figmi; detalji porudžbine na stranici naloga.
+- Potvrda porudžbine: animacija uređaja (kupljeni staju napred).
+- "Order details" po dizajnu (184:12289): prozor na potvrdi i stranica porudžbine u nalogu.
+
+## 2.4.2
+- Checkout na telefonu: Apple Pay i Google Pay jedan pored drugog, kao u dizajnu.
+
+## 2.4.1
+- Apple Pay / Google Pay dugmad zaobljena po dizajnu.
+
+## 2.4.0
+- Checkout po Figmi (34:2302), sa Stripe poljima u stilu dizajna; "Order confirmed", "Payment failed" i prozor "Order details".
+- Stranice sa malo sadržaja (potvrda, neuspela uplata, obične stranice, prazna kategorija) pune ekran i sadržaj je centriran po vertikali.
+
+## 2.3.3
+- Korpa se osvežava bez reload-a (količina, brisanje, promo kod); nema poruke "Cart updated". Promo kod: obaveštenje po dizajnu.
+- Ispravka: posle uploada teme više ne ostaje stari CSS u kešu.
+
+## 2.3.2
+- Stranica proizvoda: umesto zelene poruke popup "Added to cart" po dizajnu.
+- Prazna korpa: sadržaj centriran po vertikali između headera i footera.
+- Korpa: Apple Pay / Google Pay (Stripe) ispod dugmeta Checkout.
+- Broj na ikoni korpe u headeru više nije crven, nego plav (odstupanje od Figme, po dogovoru).
+
+## 2.3.1
+- Stranice sa malo sadržaja (npr. prazna korpa) pune ekran do footera: 100svh minus header, uz 100vh kao rezervu.
+
+## 2.3.0
+- Korpa i prazna korpa po Figmi (34:2303, 39:7139). Stranica Cart sada koristi [rmg_cart] iz teme.
+
+## 2.2.1
+- Polje "Tekst na kartici" premešteno u Product data → Advanced (tab General je skriven kod proizvoda sa varijacijama).
+
+## 2.2.0
+- Shop i kategorije po Figmi 39:11754: grid i list prikaz, "View details" vodi na proizvod, baner paketa. Quick view nije urađen.
+- Novo polje proizvoda "Tekst na kartici" (General); prazno = prva rečenica kratkog opisa.
+
+## 2.1.2
+- Contact Forms opet otvara listu formi (tema je usput postavljala formu kao "trenutnu").
+- Editor Contact stranice izgleda kao sajt: header, forma, footer. Menja se samo tekst.
+
+## 2.1.1
+- Header po komponenti 36:2982: Products meni sa karticama, mobilni meni, hover linija, boja značke korpe.
+- Footer: 8 kartica plaćanja iz dizajna (proveriti pre javnog puštanja shopa).
+- Header, footer i sadržaj: širine 1120 (≤1279) i 800 (≤1023) po Figmi; razmaci u meniju i kod linije.
+- Footer: visina reda sa karticama, raspored na tabletu. Mobilne ikone 20px. Chevron i label poruke.
+
+## 2.1.0
+- Contact stranica: šablon `page-contact.html`, pattern "Contact (all sections)" (zaključana struktura), draft stranica `contact`.
+- Contact Form 7 forma "RouteMate GO Contact" sa Flamingo podešavanjima; dva HTML mejla (`inc/mail/`), PNG logo.
+- Header: aktivna stranica plavim slovima, meni uz desnu stranu, linija pre ikona (Figma 188:12569).

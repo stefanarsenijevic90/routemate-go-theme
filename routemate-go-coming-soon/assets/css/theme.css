@@ -1,0 +1,81 @@
+/* RoutemateGO Coming Soon – tokeni iz Figme (RoutemateGO 1.0) */
+:root{
+	--c-primary:#111111;--c-secondary:#4b4b4b;--c-tertiary:#727272;
+	--bg-primary:#ffffff;--bg-secondary:#f3f3f3;--bg-tertiary:#e8e8e8;
+	--c-border:#00000033;--c-success:#10b978;
+	--pad-x:24px;--btn-h:56px;
+	/* tipografija: stepenasto po Figma rampi (H4 -> H3 -> H2 -> H1) */
+	--fs-title:2.25rem;--lh-title:2.75rem;
+	--fs-lead:1.125rem;--lh-lead:1.75rem;
+}
+@media (min-width:600px){:root{--fs-title:3rem;--lh-title:3.75rem;--btn-h:64px}}
+@media (min-width:900px){:root{--pad-x:64px;--fs-title:3.75rem;--lh-title:4.5rem;--fs-lead:1.25rem;--lh-lead:1.75rem}}
+@media (min-width:1200px){:root{--fs-title:4.5rem;--lh-title:5rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{display:block;max-width:100%;height:auto}
+.wp-site-blocks{padding:0}
+.wp-site-blocks>*{margin-block-start:0}
+.cs p,.cs h1,.cs figure{margin:0}
+
+/* ---------- Stranica + pozadina (mapa iz splash ekrana) ---------- */
+.cs-page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--bg-primary);isolation:isolate}
+.cs-map{position:absolute;inset:0;z-index:-1;pointer-events:none;
+	background:url("../img/map.svg") center/cover no-repeat;opacity:.75}
+.cs-map::after{content:"";position:absolute;inset:0;
+	background:
+		radial-gradient(ellipse 60% 55% at 50% 52%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 45%,rgba(255,255,255,0) 100%),
+		linear-gradient(to bottom,rgba(255,255,255,0) 70%,#fff 100%)}
+
+.pin{position:absolute;z-index:1;width:16px;height:16px;border-radius:50%;background:var(--c-success);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--c-success);opacity:.35;animation:cs-pulse 2.4s ease-out infinite}
+.pin--1{left:12%;top:22%}
+.pin--2{right:14%;top:30%;animation-delay:.6s}
+.pin--2::after{animation-delay:.6s}
+.pin--3{left:20%;bottom:20%}
+.pin--3::after{animation-delay:1.2s}
+.pin--4{right:22%;bottom:14%}
+.pin--4::after{animation-delay:1.8s}
+@keyframes cs-pulse{0%{transform:scale(1);opacity:.35}100%{transform:scale(3.2);opacity:0}}
+
+/* ---------- Sadržaj ---------- */
+.cs-content,.cs-content>.cs{margin:0!important;max-width:none!important}
+.cs{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:48px;text-align:center;padding:48px var(--pad-x) 24px}
+
+.cs__logo{width:clamp(180px,22vw,240px)}
+.cs__logo img{width:100%}
+
+.cs__body{display:flex;flex-direction:column;align-items:center;max-width:960px}
+
+/* Badge – Large (40px, radius 999, gap 8) */
+.cs__badge{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--bg-primary);border:1px solid var(--c-border);font-size:.875rem;line-height:1.25rem;font-weight:500;color:var(--c-primary);margin-bottom:24px!important}
+.cs__badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-success);box-shadow:0 0 0 4px rgba(16,185,120,.18)}
+
+.wp-site-blocks .cs__title{font-size:var(--fs-title);line-height:var(--lh-title);font-weight:600;letter-spacing:0;color:var(--c-primary);max-width:16ch;text-wrap:balance}
+.cs__lead{margin-top:16px!important;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--c-secondary);max-width:34rem;text-wrap:pretty}
+
+/* Dugmad – Large: 64px, spacing X 24, radius 999 (na mobilnom Medium 56px) */
+.cs__ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px!important}
+.cs__ctas .wp-block-button__link{display:inline-flex;align-items:center;justify-content:center;height:var(--btn-h);min-width:160px;padding:0 24px;border-radius:999px;font-size:1rem;line-height:1.5rem;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s,border-color .2s,transform .2s}
+.btn--primary .wp-block-button__link{background:var(--c-primary);color:var(--bg-secondary);border:1px solid var(--c-primary)}
+.btn--primary .wp-block-button__link:hover{background:#000;transform:translateY(-1px)}
+.btn--outline .wp-block-button__link{background:var(--bg-primary);color:var(--c-primary);border:1px solid var(--c-border)}
+.btn--outline .wp-block-button__link:hover{background:var(--bg-secondary);border-color:var(--c-primary);transform:translateY(-1px)}
+.cs__ctas .wp-block-button__link:focus-visible{outline:2px solid var(--c-primary);outline-offset:3px}
+
+/* Caption M 12/16 */
+.cs__foot{font-size:.75rem;line-height:1rem;color:var(--c-tertiary)}
+
+/* Prazan tekst = element se ne prikazuje (writer sakriva dugme/oznaku brisanjem teksta) */
+.cs__badge:empty,.cs__lead:empty,.cs__foot:empty,.cs .wp-block-button:has(.wp-block-button__link:empty){display:none}
+
+@media (max-width:599px){
+	.cs__ctas{width:100%;flex-direction:column}
+	.cs__ctas .wp-block-button,.cs__ctas .wp-block-button__link{width:100%}
+	.pin--2,.pin--4{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pin::after{animation:none}.cs__ctas .wp-block-button__link{transition:none}}
+
+/* Editor: bez min-height preko celog ekrana */
+.editor-styles-wrapper .cs{min-height:0;padding-top:64px;padding-bottom:64px}

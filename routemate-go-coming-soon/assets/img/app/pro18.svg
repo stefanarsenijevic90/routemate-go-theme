@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 900">
+ <style>
+  #graphite:target ~ .body {fill:url(#graphiteRim);stroke:#232426}
+  #graphite:target ~ .bands {stroke:#343537}
+  #graphite:target ~ .edge {stroke:url(#glint);stroke-opacity:.88}
+  #graphite:target ~ .keys {fill:url(#graphiteKey);stroke:#242527}
+ </style>
+ <g id="graphite"/>
+ <defs>
+  <linearGradient id="graphiteRim" x2=".24" y2="1">
+   <stop stop-color="#292a2d"/><stop offset=".04" stop-color="#939497"/>
+   <stop offset=".083" stop-color="#414245"/><stop offset=".16" stop-color="#252629"/>
+   <stop offset=".38" stop-color="#57585a"/><stop offset=".53" stop-color="#393a3c"/>
+   <stop offset=".74" stop-color="#242527"/><stop offset=".91" stop-color="#656668"/>
+   <stop offset=".965" stop-color="#949597"/><stop offset="1" stop-color="#333437"/>
+  </linearGradient>
+  <linearGradient id="glint" x1="1" x2=".65" y2="1">
+   <stop stop-color="#57585b"/><stop offset=".14" stop-color="#d5d5d6"/>
+   <stop offset=".32" stop-color="#77787b"/><stop offset=".64" stop-color="#3e3f41"/>
+   <stop offset=".86" stop-color="#bebfc1"/><stop offset="1" stop-color="#5a5b5d"/>
+  </linearGradient>
+  <linearGradient id="graphiteKey">
+   <stop stop-color="#303133"/><stop offset=".18" stop-color="#a6a7a9"/>
+   <stop offset=".42" stop-color="#616264"/><stop offset=".68" stop-color="#343537"/><stop offset="1" stop-color="#18191b"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".2" y2="1">
+   <stop stop-color="#85868a"/><stop offset=".027" stop-color="#fff"/><stop offset=".055" stop-color="#aaaeb2"/><stop offset=".14" stop-color="#edeef0"/><stop offset=".38" stop-color="#b9bbc0"/><stop offset=".7" stop-color="#f8f9fb"/><stop offset=".91" stop-color="#b0b2b5"/><stop offset=".96" stop-color="#fff"/><stop offset="1" stop-color="#959698"/>
+  </linearGradient>
+  <linearGradient id="key">
+   <stop stop-color="#73757a"/><stop offset=".25" stop-color="#f8f9fc"/><stop offset=".7" stop-color="#aaaeb1"/><stop offset="1" stop-color="#56585c"/>
+  </linearGradient>
+  <g id="keys">
+   <rect x=".5" y="164" width="7" height="35" rx="2"/>
+   <rect x=".5" y="233" width="7" height="66" rx="2"/>
+   <rect x=".5" y="317" width="7" height="66" rx="2"/>
+   <rect x="432" y="251" width="7.5" height="105" rx="2"/>
+   <rect x="432" y="676" width="5" height="72" rx="2"/>
+  </g>
+ </defs>
+ <use class="keys" href="#keys" fill="url(#key)" stroke="#606165" stroke-width=".6"/>
+ <rect class="body" x="4.5" y=".5" width="431" height="899" rx="73" fill="url(#rim)" stroke="#797a80"/>
+ <path class="bands" d="M5 105H13M427 105H435M5 793H13M427 793H435M341 1V9M99 891V899" stroke="#929398" stroke-width="4"/>
+ <rect class="edge" x="7" y="3" width="426" height="894" rx="70" fill="none" stroke="#fff" stroke-opacity=".6"/>
+ <rect x="10" y="6" width="420" height="888" rx="67" fill="#060608" stroke="#4c4d50" stroke-width="1.4"/>
+ <rect x="183" y="7" width="74" height="3" rx="1.5" fill="#29292c"/>
+</svg>
