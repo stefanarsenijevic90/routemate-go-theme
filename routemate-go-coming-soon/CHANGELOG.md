@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.9.3
+- Stranica plaćanja porudžbine (order-pay) u rasporedu checkout-a.
+- Panel: fokus u prozorima, klik sa strane ne zatvara prozor, sivi hover na poljima, poruke o uspehu kao kratko obaveštenje.
+
 ## 2.6.0
 - Potvrda porudžbine: nova animacija iz dizajnerovog fajla (uređaji staju jedan po jedan).
 

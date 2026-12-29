@@ -388,8 +388,7 @@ add_shortcode( 'rmg_checkout', function () {
 	} elseif ( isset( $_GET['payment'] ) && 'failed' === $_GET['payment'] && ! WC()->cart->is_empty() ) { // phpcs:ignore
 		rmg_co_failed(); // Korpa ostaje, "Try again" vraća na checkout.
 	} elseif ( is_wc_endpoint_url( 'order-pay' ) ) {
-		echo '<h1 class="rm-co__title">Complete your payment</h1>' . do_shortcode( '[woocommerce_checkout]' );
-		return ob_get_clean();
+		echo '<div class="rm-buy rm-buy--pay"><div class="rm-wrap"><h1>Complete your payment</h1>' . do_shortcode( '[woocommerce_checkout]' ) . '</div></div>';
 	} elseif ( ! WC()->cart->is_empty() ) {
 		rmg_co_form();
 	}

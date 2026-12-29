@@ -339,3 +339,8 @@ add_filter( 'woocommerce_formatted_address_replacements', function ( $replace ) 
 	$replace['{company_upper}'] = '';
 	return $replace;
 } );
+
+/* Potvrda o otkazivanju ide kao i ostale poruke o uspehu. */
+add_filter( 'woocommerce_order_cancelled_notice_type', function () {
+	return 'success';
+} );

@@ -333,3 +333,5 @@ a.m-row:active{transform:scale(.99)}
 .member .m-dialog :is(input:not([type=checkbox]),select):hover{border-color:var(--field-border-hover)}
 .member .m-dialog :is(input:not([type=checkbox]),select):is(:focus,:focus-visible){outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .member .m-dialog label{margin-block:0}
+.member .m-dialog a.m-link{color:var(--blue)}
+.member{--field-border-hover:#a6a6a6}
