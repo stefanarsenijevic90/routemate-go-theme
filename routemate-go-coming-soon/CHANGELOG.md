@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.9.4
+- Razmak slova -0.2px za text style 24px/28px 600.
+
 ## 3.9.3
 - Stranica plaćanja porudžbine (order-pay) u rasporedu checkout-a.
 - Panel: fokus u prozorima, klik sa strane ne zatvara prozor, sivi hover na poljima, poruke o uspehu kao kratko obaveštenje.
