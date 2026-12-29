@@ -68,7 +68,7 @@ add_filter( 'woocommerce_default_address_fields', function ( $f ) {
 }, 20 );
 
 add_filter( 'woocommerce_checkout_fields', function ( $f ) {
-	unset( $f['billing']['billing_company'], $f['shipping']['shipping_company'] );
+	unset( $f['billing']['billing_company'], $f['shipping']['shipping_company'], $f['shipping']['shipping_phone'] ); // Telefon je jedan: billing_phone.
 	if ( isset( $f['billing']['billing_email'] ) ) {
 		$f['billing']['billing_email']['label']    = 'Email address';
 		$f['billing']['billing_email']['priority'] = 5;
@@ -238,6 +238,67 @@ function rmg_co_fields( $group, $only = array(), $skip = array() ) {
 	echo '</div>';
 }
 
+/*
+ * Adresa za isporuku je glavna forma; adresa za naplatu se prikazuje tek kad kupac to izabere.
+ * Koriste se izvorna WooCommerce polja (shipping_* i billing_*), jer Stripe proverava karticu
+ * prema poljima #billing_*. Dok izbor nije uključen, billing polja su skrivena kopija adrese za isporuku.
+ */
+function rmg_co_split_keys() {
+	return array( 'first_name', 'last_name', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country' );
+}
+
+function rmg_co_addresses( $checkout ) {
+	if ( ! WC()->cart->needs_shipping_address() ) {
+		echo '<h2>Billing address</h2><div class="woocommerce-billing-fields">';
+		do_action( 'woocommerce_before_checkout_billing_form', $checkout );
+		rmg_co_fields( 'billing', array(), array( 'billing_email' ) );
+		do_action( 'woocommerce_after_checkout_billing_form', $checkout );
+		echo '</div>';
+		return;
+	}
+	$c    = WC()->customer;
+	$diff = $c && '' !== $c->get_shipping_address_1() && '' !== $c->get_billing_address_1()
+		&& ( $c->get_shipping_address_1() !== $c->get_billing_address_1() || $c->get_shipping_postcode() !== $c->get_billing_postcode() );
+	echo '<h3 id="ship-to-different-address" hidden><input type="checkbox" name="ship_to_different_address" value="1" checked></h3><input type="hidden" name="rm_co_split" value="1">';
+	echo '<h2>Shipping address</h2><div class="woocommerce-shipping-fields">';
+	do_action( 'woocommerce_before_checkout_shipping_form', $checkout );
+	rmg_co_fields( 'shipping' );
+	do_action( 'woocommerce_after_checkout_shipping_form', $checkout );
+	echo '</div>';
+	rmg_co_fields( 'billing', array( 'billing_phone' ) );
+	echo '<label class="rm-diff"><input type="checkbox" id="rm-diff-billing" name="rm_diff_billing" value="1"' . checked( $diff, true, false ) . '><span>Use a different billing address</span></label>';
+	echo '<div class="rm-billing"' . ( $diff ? '' : ' hidden' ) . '><h2>Billing address</h2><div class="woocommerce-billing-fields">';
+	do_action( 'woocommerce_before_checkout_billing_form', $checkout );
+	rmg_co_fields( 'billing', array(), array( 'billing_email', 'billing_phone' ) );
+	do_action( 'woocommerce_after_checkout_billing_form', $checkout );
+	echo '</div></div>';
+}
+
+/* Stari nalozi imaju samo billing adresu: njome se popunjava adresa za isporuku. */
+add_filter( 'woocommerce_checkout_get_value', function ( $value, $key ) {
+	if ( 0 === strpos( $key, 'shipping_' ) && WC()->customer && '' === WC()->customer->get_shipping_address_1() ) {
+		$get = 'get_billing_' . substr( $key, 9 );
+		if ( is_callable( array( WC()->customer, $get ) ) ) {
+			$billing = WC()->customer->$get();
+			return '' !== $billing ? $billing : $value;
+		}
+	}
+	return $value;
+}, 10, 2 );
+
+/* Bez posebne adrese za naplatu billing je isti kao shipping, i kad skripta nije stigla da prekopira. */
+add_filter( 'woocommerce_checkout_posted_data', function ( $data ) {
+	if ( empty( $_POST['rm_co_split'] ) || ! empty( $_POST['rm_diff_billing'] ) ) { // phpcs:ignore
+		return $data;
+	}
+	foreach ( rmg_co_split_keys() as $k ) {
+		if ( isset( $data[ 'shipping_' . $k ] ) ) {
+			$data[ 'billing_' . $k ] = $data[ 'shipping_' . $k ];
+		}
+	}
+	return $data;
+} );
+
 function rmg_co_form() {
 	$checkout = WC()->checkout();
 	WC()->cart->calculate_totals();
@@ -258,10 +319,7 @@ function rmg_co_form() {
 		</div>
 		<h2>Contact</h2>
 		<?php rmg_co_fields( 'billing', array( 'billing_email' ) ); ?>
-		<h2>Shipping address</h2>
-		<div class="woocommerce-billing-fields">
-			<?php do_action( 'woocommerce_before_checkout_billing_form', $checkout ); rmg_co_fields( 'billing', array(), array( 'billing_email' ) ); do_action( 'woocommerce_after_checkout_billing_form', $checkout ); ?>
-		</div>
+		<?php rmg_co_addresses( $checkout ); ?>
 		<?php do_action( 'woocommerce_checkout_after_customer_details' ); ?>
 		<?php rmg_co_shipping(); ?>
 		<h2>Payment</h2>

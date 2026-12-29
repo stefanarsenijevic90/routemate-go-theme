@@ -207,3 +207,10 @@ html:has(#rm-remove[open]){overflow:hidden}
 .rm-main .rm-buy a.rm-link--m,.rm-main a.rm-link.rm-link--m{display:block;width:100%;text-align:center}
 #rm-remove .rm-remove__actions [data-close]{background:transparent;color:#18181a}
 #rm-remove .rm-remove__actions [data-close]:hover{background:#f5f5f9}
+
+/* Posebna adresa za naplatu */
+.rm-buy .rm-diff{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:14px;line-height:20px;cursor:pointer}
+.rm-buy .rm-diff input{width:18px;height:18px;margin:0;accent-color:#006bff;flex:none}
+.rm-main .rm-buy .rm-co-main .woocommerce-shipping-fields+.rm-fields.rm-contact{margin-top:-8px}
+.rm-buy .rm-billing:not([hidden]){margin-top:24px}
+.rm-buy .rm-billing h2{margin-bottom:16px}

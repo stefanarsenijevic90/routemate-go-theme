@@ -10,6 +10,37 @@ jQuery(function ($) {
 	refresh();
 	setTimeout(refresh, 600); // Automatsko popunjavanje browsera.
 
+	/* Bez posebne adrese za naplatu, billing polja (koja čita Stripe) prate adresu za isporuku. */
+	var splitKeys = ['first_name', 'last_name', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country'];
+	function mirror() {
+		var box = $('#rm-diff-billing');
+		if (!box.length || box.is(':checked')) { return; }
+		$.each(splitKeys, function (i, key) {
+			var from = $('#shipping_' + key), to = $('#billing_' + key);
+			if (!from.length || !to.length || to.val() === from.val()) { return; }
+			to.val(from.val());
+			if (to.is('select')) { to.trigger('change.select2'); }
+		});
+	}
+	$(document.body).on('input change', '.woocommerce-shipping-fields :input', mirror);
+	$(document.body).on('updated_checkout country_to_state_changed', function () { setTimeout(mirror, 0); });
+	$(document.body).on('click', '#place_order', mirror);
+	$(document.body).on('change', '#rm-diff-billing', function () {
+		var on = this.checked;
+		$('.rm-billing').prop('hidden', !on);
+		if (on) {
+			// Kopija adrese za isporuku se prazni, da kupac upiše pravu adresu za naplatu.
+			var same = $('#billing_address_1').val() === $('#shipping_address_1').val() && $('#billing_postcode').val() === $('#shipping_postcode').val();
+			if (same) { $.each(splitKeys, function (i, key) { if (key !== 'country') { $('#billing_' + key).val('').trigger('change'); } }); }
+			refresh();
+		} else {
+			mirror();
+			$('.rm-billing .form-row').removeClass('has-error').find('.rm-error').remove();
+		}
+		$(document.body).trigger('update_checkout');
+	});
+	mirror();
+
 	/* Iznos na dugmetu: "Pay $X" (kod pouzeća "Place order"). */
 	var note = null;
 	function payLabel() {
@@ -86,7 +117,7 @@ jQuery(function ($) {
 		var error = '';
 		if (row.hasClass('validate-required') && !$.trim(el.value)) { error = 'This field is required.'; }
 		else if (el.value && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) { error = 'Enter a valid email address.'; }
-		else if (el.value && el.id === 'billing_postcode' && $('#billing_country').val() === 'US' && !/^\d{5}(-\d{4})?$/.test(el.value)) { error = 'Enter a five-digit ZIP code.'; }
+		else if (el.value && /_postcode$/.test(el.id) && $('#' + el.id.replace('postcode', 'country')).val() === 'US' && !/^\d{5}(-\d{4})?$/.test(el.value)) { error = 'Enter a five-digit ZIP code.'; }
 		row.toggleClass('has-error', !!error).find('.rm-error').remove();
 		if (error) { $('<small class="rm-error" role="alert">').text(error).appendTo(row); }
 		return !error;
