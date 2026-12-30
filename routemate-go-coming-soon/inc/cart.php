@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( function_exists( 'is_cart' ) && ( is_cart() || ( is_404() && rmg_sees_site() ) ) ) {
+	if ( function_exists( 'is_cart' ) && ( is_cart() || ( is_404() && rmg_sees_site() ) || is_page( 'app' ) ) ) {
 		wp_enqueue_style( 'rmg-cart', get_theme_file_uri( 'assets/css/cart.css' ), array( 'rmg-shop' ), RMG_VER );
 		wp_enqueue_style( 'rmg-purchase', get_theme_file_uri( 'assets/css/purchase.css' ), array( 'rmg-cart' ), RMG_VER );
 		wp_enqueue_script( 'rmg-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), RMG_VER, true );
