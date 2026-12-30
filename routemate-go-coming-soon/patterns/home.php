@@ -71,7 +71,7 @@ $img = static function ( $file ) {
 <p class="f-benefit-1">30-day money-back guarantee</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"f-benefit-2"} -->
-<p class="f-benefit-2">Fast 2 day shipping on trackers</p>
+<p class="f-benefit-2">Fast shipping on trackers</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"f-benefit-3"} -->
 <p class="f-benefit-3">24/7 support</p>

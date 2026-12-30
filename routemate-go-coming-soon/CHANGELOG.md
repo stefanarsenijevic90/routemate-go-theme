@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.13.0
+- Pravne stranice (Terms, Returns, Shipping, nova Privacy) se prave kao draft; linkovi u footeru se vide kad su objavljene.
+- Checkout: obavezna saglasnost sa uslovima (kad je Terms objavljen).
+- Settings → Reading: „Sajt je javan“ gasi Coming Soon.
+- Stranica proizvoda do 767 px: bez strelica na slici (lista se prstom).
+- „Fast 2 day shipping“ → „Fast shipping“ (usklađeno sa Shipping Policy).
+
 ## 3.12.2
 - Potvrda porudžbine: nova rezervna slika uređaja.
 

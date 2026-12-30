@@ -95,7 +95,7 @@ function rmg_is_home_post( $post ) {
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( is_front_page() || ! is_page( 'home' ) ) {
+	if ( rmg_is_coming_soon() || ! is_page( 'home' ) ) {
 		return;
 	}
 	wp_enqueue_style( 'rmg-home', get_theme_file_uri( 'assets/css/home.css' ), array( 'rmg-header' ), RMG_VER );
@@ -104,7 +104,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /* Dok je stranica u izradi, pretraživači je ne indeksiraju. */
 add_filter( 'wp_robots', function ( $robots ) {
-	if ( is_page( 'home' ) && ! is_front_page() ) {
+	if ( is_page( 'home' ) && ! rmg_is_live() ) {
 		$robots['noindex']  = true;
 		$robots['nofollow'] = true;
 	}

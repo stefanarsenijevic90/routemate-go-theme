@@ -131,7 +131,12 @@ function rmg_render_footer( $light = false ) {
 					<img width="36" height="24" src="<?php echo $img( "payments/$k.svg" ); // phpcs:ignore ?>" alt="<?php echo esc_attr( $v ); ?>">
 				<?php endforeach; ?>
 			</div>
-			<div class="policies"><a href="<?php echo esc_url( home_url( '/terms-of-use/' ) ); ?>">Terms of Use</a><a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a></div>
+			<div class="policies">
+				<?php foreach ( array( 'terms-of-use' => 'Terms of Use', 'return-policy' => 'Returns', 'shipping-policy' => 'Shipping' ) as $slug => $label ) : ?>
+					<?php if ( rmg_page_url( $slug ) ) : ?><a href="<?php echo esc_url( rmg_page_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a><?php endif; ?>
+				<?php endforeach; ?>
+				<a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
+			</div>
 		</div>
 	</div>
 </div>

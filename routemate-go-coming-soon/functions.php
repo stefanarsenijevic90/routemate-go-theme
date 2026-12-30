@@ -157,6 +157,8 @@ add_action( 'admin_init', function () {
 	}, 'reading' );
 } );
 
+require get_theme_file_path( 'inc/legal.php' );
+
 /* ---------------------------------------------------------
  * Zaključavanje za sve koji NISU admin
  * ------------------------------------------------------- */

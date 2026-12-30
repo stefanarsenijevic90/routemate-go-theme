@@ -117,7 +117,7 @@ add_filter( 'wpcf7_spam', function ( $spam ) {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( is_front_page() || ! is_page( 'contact' ) ) {
+	if ( rmg_is_coming_soon() || ! is_page( 'contact' ) ) {
 		return;
 	}
 	wp_enqueue_style( 'rmg-contact', get_theme_file_uri( 'assets/css/contact.css' ), array( 'rmg-shop' ), RMG_VER );

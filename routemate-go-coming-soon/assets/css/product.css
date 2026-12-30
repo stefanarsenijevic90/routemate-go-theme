@@ -377,3 +377,8 @@
 
 /* Ranac na telefonu i tabletu: u dizajnerovom CSS-u ostaje na pola širine. */
 #product-page .pd-screen > img.pd-backpack{inset:0;translate:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 55%}
+
+/* Telefon: bez strelica na slici, galerija se lista prstom. */
+@media(max-width:767px){
+  .pd-frame .pd-round[data-step]{display:none}
+}

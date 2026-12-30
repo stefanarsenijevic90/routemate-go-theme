@@ -18,7 +18,7 @@ return array(
 	'stage-pets' => array( 'rmg-home-stage-pets.webp', 'Dog running on a beach' ),
 	'device-pets' => array( 'rmg-device-pets.webp', 'RouteMate GO Pet GPS Tracker' ),
 	'benefit-1' => '30-day money-back guarantee',
-	'benefit-2' => 'Fast 2 day shipping on trackers',
+	'benefit-2' => 'Fast shipping on trackers',
 	'benefit-3' => '24/7 support',
 	'products-eyebrow' => 'Multiple solutions, one app',
 	'products-title' => 'Choose the right GPS tracker for you',

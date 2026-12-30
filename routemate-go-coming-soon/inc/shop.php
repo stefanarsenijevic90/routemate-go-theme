@@ -14,7 +14,7 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( is_front_page() ) {
+	if ( rmg_is_coming_soon() ) {
 		return; // Coming Soon ostaje kakva je.
 	}
 	wp_enqueue_style( 'rmg-tokens', get_theme_file_uri( 'assets/css/tokens.css' ), array(), RMG_VER );
