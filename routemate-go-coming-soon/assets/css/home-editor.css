@@ -1,5 +1,5 @@
 /* Samo editor za /home/: sav tekst i sve slike vidljivi, raspoređeni po sekcijama kao na sajtu. */
-.rmh-home{max-width:none!important;font-family:Geist,Arial,sans-serif;color:#18181a}
+.rmh-home{max-width:none!important;font-family:"Geist RM",Arial,sans-serif;color:#18181a}
 .rmh-home .rmh-ed{box-sizing:border-box;max-width:none!important;margin:0!important;padding:56px max(24px,calc((100% - 1120px)/2));text-align:center}
 .rmh-home .rmh-ed>*,.rmh-home .rmh-card>*{max-width:none!important;margin:0 0 12px!important}
 .rmh-home h1{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-.03em}

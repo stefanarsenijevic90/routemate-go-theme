@@ -1,5 +1,5 @@
 /* Scoped styles for the page body. */
-#missing-page{--type-button-m:600 16px/24px 'Geist RM',Geist,Arial,sans-serif;--type-button-l:600 18px/24px 'Geist RM',Geist,Arial,sans-serif;color:var(--on-light-100,#18181a)}
+#missing-page{--type-button-m:600 16px/24px 'Geist RM',Arial,sans-serif;--type-button-l:600 18px/24px 'Geist RM',Arial,sans-serif;color:var(--on-light-100,#18181a)}
 #missing-page .m-secondary{background:var(--soft,#f5f5f9);border-radius:99px}
 #missing-page .m-secondary:hover{background:#eff0f4}
 #missing-page .pill{background:var(--blue,#006bff);border-radius:999px;color:white}
@@ -8,8 +8,8 @@
 #missing-page .buttons a{text-decoration:none}
 #missing-page{display:flex;box-sizing:border-box;width:100%;min-height:calc(100svh - var(--rm-header-h,72px) - var(--wp-admin--admin-bar--height,0px));flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 9vh;overflow:hidden}
 #missing-page .map{width:min(980px,100%,118vh);height:auto;display:block;margin-bottom:8px}
-#missing-title{font:600 56px/60px 'Geist RM',Geist,Arial,sans-serif;letter-spacing:-.04em;margin:0 16px;outline:none}
-#missing-page p{font:400 18px/26px 'Geist RM',Geist,Arial,sans-serif;color:var(--muted,#626267);margin:16px 24px 32px;max-width:520px}
+#missing-title{font:600 56px/60px 'Geist RM',Arial,sans-serif;letter-spacing:-.04em;margin:0 16px;outline:none}
+#missing-page p{font:400 18px/26px 'Geist RM',Arial,sans-serif;color:var(--muted,#626267);margin:16px 24px 32px;max-width:520px}
 #missing-page .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 #missing-page .buttons a{display:inline-flex;align-items:center}
 @media(max-width:1279px){#missing-title{font-size:48px;line-height:52px}}

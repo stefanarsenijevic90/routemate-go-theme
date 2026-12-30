@@ -176,11 +176,11 @@ html:has(#rm-remove[open]){overflow:hidden}
 #rm-remove .rm-remove__head span{background:#ebf4ff;cursor:default}
 #rm-remove .rm-remove__head svg{width:24px;height:24px;stroke-width:1.6}
 #rm-remove .rm-remove__head button svg{width:16px;height:16px;stroke-width:3}
-#rm-remove h2{margin:24px 0 12px;font:600 24px/28px "Geist RM",Geist,Arial,sans-serif;letter-spacing:-.03em}
-#rm-remove p{margin:0;font:400 16px/24px "Geist RM",Geist,Arial,sans-serif;color:#626267}
+#rm-remove h2{margin:24px 0 12px;font:600 24px/28px "Geist RM",Arial,sans-serif;letter-spacing:-.03em}
+#rm-remove p{margin:0;font:400 16px/24px "Geist RM",Arial,sans-serif;color:#626267}
 #rm-remove .rm-remove__actions{margin-top:24px}
 @media (max-width:767px){#rm-remove{padding:20px}#rm-remove h2{font-size:21px;line-height:26px}}
-#rm-remove .rm-remove__actions button{flex:1;height:48px;margin:0;padding:0;border:1.5px solid #111;border-radius:99px;background:#fff;color:#111;font:500 16px/24px "Geist RM",Geist,Arial,sans-serif;cursor:pointer}
+#rm-remove .rm-remove__actions button{flex:1;height:48px;margin:0;padding:0;border:1.5px solid #111;border-radius:99px;background:#fff;color:#111;font:500 16px/24px "Geist RM",Arial,sans-serif;cursor:pointer}
 #rm-remove .rm-remove__actions [data-confirm]{background:#111;color:#fff}
 @media(hover:hover){#rm-remove .rm-remove__head button:hover,#rm-remove .rm-remove__actions button:hover{background:#f5f5f9}#rm-remove .rm-remove__actions [data-confirm]:hover{background:#333;border-color:#333}}
 /* Dizajnerove slike imaju belu pozadinu, pa se siva kocka iza uređaja ne vidi. */

@@ -3,7 +3,7 @@
  --pd-ice:#eaf4ff; --pd-space:clamp(68px,7.5vw,120px);
  background:white;font:var(--type-body-m); color:var(--on-light-100);
  h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
- --pd-title:600 40px/44px "Geist RM",Geist,Arial,sans-serif;
+ --pd-title:600 40px/44px "Geist RM",Arial,sans-serif;
  --pd-art-size:32px;
  h1{font:var(--pd-title);outline:none}
  h2{font:var(--type-section);letter-spacing:var(--ls-section)}
@@ -76,7 +76,7 @@
  li .icon{color:var(--blue);width:20px;height:20px;flex:none}
  .pd-cost>div,.pd-qty,.pd-actions{display:flex;align-items:center;gap:12px}
  .pd-cost>div{flex-wrap:wrap}
- .pd-cost strong{font:600 28px/32px "Geist RM",Geist,sans-serif;letter-spacing:-.04em}
+ .pd-cost strong{font:600 28px/32px "Geist RM",sans-serif;letter-spacing:-.04em}
  .pd-cost s,.pd-cost small{color:var(--muted)}
  .pd-cost small{display:block;margin-top:4px;font:var(--type-body-s)}
  .pd-cost b{font:var(--type-label-s);padding:3px 10px;background:var(--pd-ice);color:#0054c8;border-radius:99px}
@@ -229,9 +229,9 @@
 }
 @media(max-width:1440px){
  #product-page{
-  --pd-title:600 36px/40px "Geist RM",Geist,Arial,sans-serif;
+  --pd-title:600 36px/40px "Geist RM",Arial,sans-serif;
   --pd-art-size:24px;
-  .pd-plans strong{font:600 14px/20px "Geist RM",Geist,Arial,sans-serif}
+  .pd-plans strong{font:600 14px/20px "Geist RM",Arial,sans-serif}
   .pd-actions button{font:var(--type-button-m);height:48px}
  }
 }
@@ -253,7 +253,7 @@
   .pd-case-head{margin-bottom:24px}
   .pd-cases article{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--pd-column-gap)}
   .pd-cases article>:is(img,.airport-scene){height:clamp(320px,calc(var(--pd-view) - 68px),42vw)}
-  .pd-cases h3{font:600 36px/40px "Geist RM",Geist,Arial,sans-serif;margin-top:10px}
+  .pd-cases h3{font:600 36px/40px "Geist RM",Arial,sans-serif;margin-top:10px}
   .pd-cases p{margin-top:12px}
   .pd-cases ul{gap:8px;margin-top:16px}
   .pd-features{padding-block:32px}
@@ -270,7 +270,7 @@
   .pd-spec-grid dl div{gap:8px;padding:clamp(4px,calc(5svh - 29px),14px) 0;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
   .pd-spec-grid article:nth-child(n+4) dl div{grid-template-columns:1.3fr 1fr}
   @media(max-height:700px){
-   .pd-cases h3{font:600 32px/36px "Geist RM",Geist,Arial,sans-serif}
+   .pd-cases h3{font:600 32px/36px "Geist RM",Arial,sans-serif}
    .pd-cases p{font:var(--type-body-s)}
    .pd-cases ul{font:var(--type-label-s)}
    .pd-spec-grid article{padding:10px 12px 2px}
@@ -295,7 +295,7 @@
 }
 @media(max-width:1023px){
  #product-page {
- --pd-title:600 28px/32px "Geist RM",Geist,Arial,sans-serif;
+ --pd-title:600 28px/32px "Geist RM",Arial,sans-serif;
  --pd-art-size:32px;
  .pd-top,.pd-how{--cap:720px}
  .pd-top{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:36px 48px}
@@ -364,7 +364,7 @@
 @media(prefers-reduced-motion:reduce){#product-page *{animation:none!important;transition:none!important}}
 
 #product-page .pd-screen > img:is(.pd-water,.pd-sos) {inset:0;translate:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:61% center}
-.pet-fence {position:absolute;inset:0;width:100%;height:100%;font-family:"Geist RM",Geist,Arial,sans-serif}
+.pet-fence {position:absolute;inset:0;width:100%;height:100%;font-family:"Geist RM",Arial,sans-serif}
 #product-page .airport-scene{position:relative;overflow:hidden;isolation:isolate;margin:0;background:#d4e3f4}
 #product-page .airport-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
 .airport-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(60deg,#0418315e,transparent 62%);pointer-events:none}
