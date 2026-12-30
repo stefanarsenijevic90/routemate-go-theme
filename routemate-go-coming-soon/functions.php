@@ -158,6 +158,7 @@ add_action( 'admin_init', function () {
 } );
 
 require get_theme_file_path( 'inc/legal.php' );
+require get_theme_file_path( 'inc/order-number.php' );
 
 /* ---------------------------------------------------------
  * Zaključavanje za sve koji NISU admin

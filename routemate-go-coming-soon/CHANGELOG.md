@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.14.0
+- Redni brojevi porudžbina od 1001, za porudžbine napravljene dok je „Sajt je javan“.
+
 ## 3.13.0
 - Pravne stranice (Terms, Returns, Shipping, nova Privacy) se prave kao draft; linkovi u footeru se vide kad su objavljene.
 - Checkout: obavezna saglasnost sa uslovima (kad je Terms objavljen).
