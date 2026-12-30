@@ -30,7 +30,7 @@ function rmg_orbit( $order ) {
 		}
 	}
 	if ( ! $bought ) {
-		echo '<img class="rm-result__art" src="' . esc_url( get_theme_file_uri( 'assets/img/order-confirmed.webp' ) ) . '" alt="" width="1210" height="371">';
+		echo '<img class="rm-result__art" src="' . esc_url( add_query_arg( 'v', RMG_VER, get_theme_file_uri( 'assets/img/order-confirmed.webp' ) ) ) . '" alt="" width="1210" height="371">';
 		return;
 	}
 	wp_enqueue_script( 'rmg-orbit', get_theme_file_uri( 'assets/js/orbit.js' ), array(), RMG_VER, true );

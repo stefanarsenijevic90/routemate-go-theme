@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.12.2
+- Potvrda porudžbine: nova rezervna slika uređaja.
+
 ## 3.12.1
 - Potvrda porudžbine: nove slike uređaja za vozila i ljubimce.
 
