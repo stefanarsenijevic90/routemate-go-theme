@@ -124,17 +124,27 @@ function rmg_render_footer( $light = false ) {
 				<output role="status"></output>
 			</form>
 		</div>
+		<?php
+		/* Red sa pravilima (dizajn v243): link se vidi tek kad je stranica objavljena. */
+		$store = array_filter( array(
+			'Shipping Policy'    => rmg_page_url( 'shipping-policy' ),
+			'Return Policy'      => rmg_page_url( 'return-policy' ),
+			'Warranty'           => rmg_page_url( 'warranty' ),
+			'Subscription Terms' => rmg_page_url( 'subscription-terms' ),
+		) );
+		if ( $store ) :
+			?>
+		<nav class="store-policies" aria-label="Store policies"><?php $links( $store ); ?></nav>
+		<?php endif; ?>
 		<div class="footer-end">
 			<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> RouteMate GO. All rights reserved.</p>
 			<div class="payments" role="group" aria-label="Payment methods">
-				<?php foreach ( array( 'paypal' => 'PayPal', 'apple-pay' => 'Apple Pay', 'google-pay' => 'Google Pay', 'mastercard' => 'Mastercard', 'visa' => 'Visa', 'american-express' => 'American Express', 'diners-club' => 'Diners Club', 'discover' => 'Discover' ) as $k => $v ) : ?>
+				<?php foreach ( array( 'apple-pay' => 'Apple Pay', 'google-pay' => 'Google Pay', 'mastercard' => 'Mastercard', 'visa' => 'Visa', 'american-express' => 'American Express', 'discover' => 'Discover' ) as $k => $v ) : ?>
 					<img width="36" height="24" src="<?php echo $img( "payments/$k.svg" ); // phpcs:ignore ?>" alt="<?php echo esc_attr( $v ); ?>">
 				<?php endforeach; ?>
 			</div>
 			<div class="policies">
-				<?php foreach ( array( 'terms-of-use' => 'Terms of Use', 'return-policy' => 'Returns', 'shipping-policy' => 'Shipping' ) as $slug => $label ) : ?>
-					<?php if ( rmg_page_url( $slug ) ) : ?><a href="<?php echo esc_url( rmg_page_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a><?php endif; ?>
-				<?php endforeach; ?>
+				<?php if ( rmg_page_url( 'terms-of-use' ) ) : ?><a href="<?php echo esc_url( rmg_page_url( 'terms-of-use' ) ); ?>">Terms of Use</a><?php endif; ?>
 				<a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 			</div>
 		</div>
