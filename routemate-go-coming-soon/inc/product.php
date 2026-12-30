@@ -91,17 +91,23 @@ function rmg_product_render() {
 	if ( $main[0] ) {
 		list( $d['device'], $d['alt']['device'] ) = $main;
 	}
+	// "Product gallery" su slike galerije, redom kao u WooCommerce-u.
+	$names   = require get_theme_file_path( 'inc/gallery-alt.php' );
 	$gallery = array();
 	foreach ( $product->get_gallery_image_ids() as $id ) {
 		$item = $pic( $id );
-		if ( $item[0] && (int) $id !== (int) $product->get_image_id() ) {
-			$gallery[] = $item;
+		if ( ! $item[0] ) {
+			continue;
 		}
+		// WordPress dodaje -1, -2 ili -scaled; za alt iz dizajna to se zanemaruje.
+		$key       = preg_replace( '/(-scaled|-\d)?\.\w+$/', '', wp_basename( $item[0] ) );
+		$gallery[] = array(
+			'src'   => $item[0],
+			'thumb' => (string) wp_get_attachment_image_url( $id, 'medium' ),
+			'alt'   => '' !== $item[1] ? $item[1] : ( $names[ $key ] ?? '' ),
+		);
 	}
-	if ( $gallery ) {
-		$d['photos']        = array_column( $gallery, 0 );
-		$d['alt']['photos'] = array_column( $gallery, 1 );
-	}
+	$d['gallery'] = $gallery;
 	$d['poster']        = $images['poster'][0];
 	foreach ( array( 'water', 'sos', 'backpack' ) as $key ) {
 		if ( isset( $images[ $key ] ) ) {

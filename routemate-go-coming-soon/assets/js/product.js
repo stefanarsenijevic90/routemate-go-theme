@@ -223,17 +223,17 @@ const rmProduct = (() => {
   const highlights=[['live','zone','battery','water','magnet'],['live','zone','phone','share','signal'],['paw','live','zone','pulse','history']][id];
   const phone=(screen,finish="silver")=>`<div class="pd-phone pro18 ${finish}"><div class="tour-screen">${rmScreens.render(d.slug,screen)}</div></div>`;
   const mapArt=rmScreens.trackingArt(d.slug);
-  const media=[img,img,phone('map','black')+img,'<b>'+['Magnetic mount','SOS button','Collar attachment'][id]+'</b>'+img,'<b>Location tracking</b>' +mapArt,
-    ...d.photos.map((file,i)=>`<img class="pd-lifestyle" src="${file}" alt="${attr(d.alt.photos[i]||c.title+' in use')}">`)];
+  // Bez galerije na proizvodu prikazuje se samo slika uređaja.
+  const media=d.gallery && d.gallery.length ? d.gallery : [{src:d.device,thumb:d.device,alt:d.alt.device||c.title}];
   const railArrow=(dir,name)=>`<button class="pd-rail-arrow" aria-label="${name} thumbnails" data-dir="${dir}">${icon(dir<0?'prev':'next')}</button>`;
-  const art=i=>'<div class="pd-art shot-'+i+'">'+media[i]+'</div>';
+  const art=(i,thumb)=>`<img class="pd-art" src="${thumb?media[i].thumb:media[i].src}" width="${thumb?320:2000}" height="${thumb?320:2000}" alt="${thumb?'':attr(media[i].alt)}" draggable="false">`;
   const qs=s=>root.querySelector(s);
   const all=s=>Array.from(root.querySelectorAll(s));
 
   qs('.pd-gallery').innerHTML=`<div class="pd-frame"><div class="pd-scene">${art(0)}</div>${arrows}<button class="pd-round pd-expand" aria-label="Enlarge photo">${expand}</button></div>
      <div class="pd-rail">
       ${railArrow(-1,'Previous')}
-      <div class="pd-thumbs">${media.map((_,i)=>`<button aria-label="Show image ${i+1}" aria-pressed="${!i}">${art(i)}</button>`).join('')}</div>
+      <div class="pd-thumbs">${media.map((_,i)=>`<button aria-label="Show image ${i+1}: ${attr(media[i].alt)}" aria-pressed="${!i}">${art(i,true)}</button>`).join('')}</div>
       ${railArrow(1,'Next')}
      </div>
     `;
@@ -270,13 +270,13 @@ const rmProduct = (() => {
   }
   for(const arrow of [prev,next]) arrow.onclick=()=>moveRail(first+Number(arrow.dataset.dir));
   let touch;
-  strip.ontouchstart=e=>touch=e.touches[0];
-  strip.ontouchend=e=>{
+  strip.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
+  strip.addEventListener('touchend',e=>{
     if(!touch)return;
     const dx=touch.clientX-e.changedTouches[0].clientX;
     if(Math.abs(dx)>Math.max(28,Math.abs(touch.clientY-e.changedTouches[0].clientY)))moveRail(first+Math.sign(dx));
     touch=null;
-  };
+  },{passive:true});
   railObserver=new ResizeObserver(()=>{
     const capacity=Number(getComputedStyle(rail).getPropertyValue('--slots'));
     if(capacity===slots && strip.style.getPropertyValue("--first"))return;
@@ -297,8 +297,8 @@ const rmProduct = (() => {
   qs('.pd-exit').onclick=()=>zoom.close();
   for (const box of [zoom,qs('.pd-gallery')]){
     let x;
-    box.ontouchstart=e=>x=rail.contains(e.target)?null:e.touches[0].clientX;
-    box.ontouchend=e=>{if(x===null)return;let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)show(slide-Math.sign(dx))};
+    box.addEventListener('touchstart',e=>{x=rail.contains(e.target)?null:e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',e=>{if(x===null)return;let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>55)show(slide-Math.sign(dx))},{passive:true});
     box.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(slide+(e.key==='ArrowRight'?1:-1));if(strip.contains(e.target))thumbs[slide].focus({preventScroll:true})}}
   }
   const qty=all('.pd-qty button');

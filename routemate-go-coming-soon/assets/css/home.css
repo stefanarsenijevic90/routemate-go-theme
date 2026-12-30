@@ -240,8 +240,8 @@ html:has(dialog[open]){overflow: hidden;}
 .rmh .products .live-preview{position:absolute;left:var(--axis);top:calc(50% - var(--phone)*.98); width:var(--phone);translate:-50% 0;z-index:48; transform-origin:top center;transform:scale(1.29); mask-image:linear-gradient(black 25%,transparent 68%); opacity:var(--phone-in);}
 .rmh .products .hardware{--side:0; --size:1.10;  --drop:.755; --start:min(calc(86cqw / (2 * var(--pairs) + 1)),66cqh); --x:calc((50cqw + var(--side)*var(--start)*(.76 + .35*var(--spread)))*(1 - var(--slide)) + (var(--axis) + var(--orbit-x)*var(--phone)*var(--radius,1))*var(--slide)); --y:calc(50cqh + (var(--drop) - .10)*var(--phone)*var(--stack) + (1 - var(--lift))*var(--entry-offset,26cqh)); position:absolute;left:0;top:0;translate:-50% -50%; width:var(--start);aspect-ratio:1;height:auto;object-fit:contain; transform:translate3d(var(--x),var(--y),0) scale(calc((.76 + .24*var(--spread))*(1 - var(--stack)) + var(--stack)*var(--size)*var(--ratio))); opacity:calc(var(--lift)*(1 - .29*var(--fade)*var(--stack)));z-index:var(--plane); filter:blur(calc(var(--soften,2.5px)*var(--fade)*var(--stack))) drop-shadow(0 9px 12px #17294426);}
 .rmh .products .hardware::before{content:"";position:absolute;z-index:-1;pointer-events:none; width:123%;height:19%;left:50%;top:99%;translate:-50% -50%; opacity:calc(var(--lift)*(1 - var(--fade)*var(--stack))); background:radial-gradient(ellipse closest-side,#16223a24, #17294212 44%,transparent 100%);}
-.rmh .products .hardware[data-model="pets"]::before{top:91%;width:113%}
-.rmh .products .hardware[data-model="kids"]::before{width:130%}
+.rmh .products .hardware[data-model="pets"]::before{top:85%;width:113%}
+.rmh .products .hardware[data-model="kids"]::before{top:92%;width:130%}
 .rmh .products .hardware img{display:block;width:100%;height:100%;object-fit:contain}
 .rmh .products .hardware::after{content:"";position:absolute;inset:0;opacity:calc(var(--fade)*var(--stack)); background:linear-gradient(to top,#ffffffa6,transparent 64%); mask:var(--cutout) center / contain no-repeat;}
 @media (768px <= width < 1024px){

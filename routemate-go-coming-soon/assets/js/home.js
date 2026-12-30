@@ -279,7 +279,7 @@ function poseTrackers(phase) {
     const depth=(1+Math.cos(angle))/2;
     const x=Math.sin(angle)*(count>3 ? 1.58 : 1);
     const size=.49+.61*depth*depth;
-    const visibleHeight=device.dataset.model==='pets' ? .832 : 1;
+    const visibleHeight=device.dataset.model==="kids" ? .85 : Math.min(1,device.firstElementChild.naturalHeight/device.firstElementChild.naturalWidth || 1);
     const y=.245+.51*depth-(1-visibleHeight)*size*depth/2;
     const style=device.style;
     style.setProperty('--orbit-x',x);
