@@ -87,3 +87,16 @@ add_action( 'admin_init', function () {
 		echo '<label><input type="checkbox" name="rmg_live" value="1"' . checked( rmg_is_live(), true, false ) . '> Ugasi Coming Soon, početna postaje Home</label>';
 	}, 'reading' );
 } );
+
+/* Kad je sajt javan, nepostojeća adresa ne sme da prikaže Coming Soon. */
+add_filter( '404_template_hierarchy', function ( $templates ) {
+	return rmg_is_live() ? array( '404-live.php' ) : $templates;
+} );
+add_action( 'template_redirect', function () {
+	$shop = function_exists( 'is_woocommerce' ) && is_woocommerce();
+	if ( rmg_is_live() && ! $shop && ( is_search() || is_archive() || is_singular( 'post' ) || ( is_home() && ! is_front_page() ) ) ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+	}
+} );

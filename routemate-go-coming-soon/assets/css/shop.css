@@ -219,11 +219,11 @@ body .rmh .pd-feature button{letter-spacing:var(--rm-ls-24)!important}
 }
 
 /* Saglasnost sa uslovima ispred Pay dugmeta */
-.rm-co-payment .woocommerce-terms-and-conditions-wrapper p{margin:12px 0 0;font-size:14px;line-height:20px}
-.rm-co-payment .woocommerce-terms-and-conditions-wrapper label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-.rm-co-payment .woocommerce-terms-and-conditions-wrapper input{width:18px;height:18px;margin:1px 0 0;flex:none}
-.rm-co-payment .woocommerce-terms-and-conditions-wrapper a{text-decoration:underline}
-.rm-co-payment .woocommerce-terms-and-conditions-wrapper .required{display:none}
+#payment .woocommerce-terms-and-conditions-wrapper p{margin:12px 0 0;font-size:14px;line-height:20px}
+#payment .woocommerce-terms-and-conditions-wrapper label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+#payment .woocommerce-terms-and-conditions-wrapper input{width:18px;height:18px;margin:1px 0 0;flex:none}
+#payment .woocommerce-terms-and-conditions-wrapper a{text-decoration:underline}
+#payment .woocommerce-terms-and-conditions-wrapper .required{display:none}
 .rm-main.rm-page h2.wp-block-heading{font-size:22px;line-height:28px;margin:32px 0 8px}
 .rm-main.rm-page h3.wp-block-heading{font-size:18px;line-height:24px;margin:24px 0 8px}
 .rm-main.rm-page .wp-block-post-content p{margin:0 0 12px}

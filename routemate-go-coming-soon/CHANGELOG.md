@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.14.2
+- Checkout: kvačica za uslove poravnata sa tekstom.
+- Kad je sajt javan, nepostojeća adresa prikazuje „Page not found“ umesto Coming Soon.
+
 ## 3.14.1
 - Komentari isključeni svuda (recenzije proizvoda ostaju po WooCommerce podešavanju).
 - Footer na telefonu: pravni linkovi u mreži 2×2.
