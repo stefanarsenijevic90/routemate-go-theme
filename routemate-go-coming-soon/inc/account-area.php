@@ -295,6 +295,9 @@ add_action( 'template_redirect', function () {
 		if ( ! is_email( $email ) || strtolower( $email ) === strtolower( $user->user_email ) ) {
 			$fail( 'Enter a different, valid email address.', 'email' );
 		}
+		if ( ! rmg_ts_ok() ) {
+			$fail( RMG_TS_MSG, 'email' );
+		}
 		if ( rmg_throttled( $email ) ) {
 			$fail( 'Too many attempts. Please try again in an hour.', 'email' );
 		}

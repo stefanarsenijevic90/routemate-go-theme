@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.11.0
+- Cloudflare Turnstile za prijavu, registraciju, reset lozinke, promenu mejla i wp-login.php (ključevi u wp-config.php).
+
 ## 3.10.0
 - Panel: tab „Subscriptions“ (samo vizuelno, prazno stanje).
 - Ograničenje slanja mejlova i po primaocu, ne samo po IP adresi.

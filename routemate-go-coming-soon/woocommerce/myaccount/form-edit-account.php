@@ -30,7 +30,7 @@ $dialog = function ( $id, $title, $body, $submit ) use ( $form, $open ) {
 	rmg_dialog( $id, $title, $body, $submit, $form( $id ), $id === $open );
 };
 $dialog( 'profile', 'Edit profile', rmg_input( 'first_name', 'First name', $user->first_name ) . rmg_input( 'last_name', 'Last name', $user->last_name ) . rmg_input( 'display_name', 'Display name', $user->display_name ), 'Save changes' );
-$dialog( 'email', 'Change email', '<p>Current email: ' . esc_html( $user->user_email ) . '</p>' . rmg_input( 'email', 'New email address', '', 'type="email" maxlength="100" autocomplete="off"' ), 'Continue' );
+$dialog( 'email', 'Change email', '<p>Current email: ' . esc_html( $user->user_email ) . '</p>' . rmg_input( 'email', 'New email address', '', 'type="email" maxlength="100" autocomplete="off"' ) . rmg_ts_field( 'email' ), 'Continue' );
 $pending = get_transient( 'rmg_email_' . $uid );
 if ( $pending ) {
 	$dialog( 'code', 'Verify your email', '<p>Enter the 6-digit code we sent to ' . esc_html( $pending['email'] ) . '.</p>' . rmg_input( 'code', 'Verification code', '', 'inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code"' ), 'Verify email' );

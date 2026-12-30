@@ -277,6 +277,7 @@ require get_theme_file_path( 'inc/cart.php' );
 require get_theme_file_path( 'inc/added.php' );
 require get_theme_file_path( 'inc/checkout.php' );
 require get_theme_file_path( 'inc/order.php' );
+require get_theme_file_path( 'inc/turnstile.php' );
 require get_theme_file_path( 'inc/account.php' );
 require get_theme_file_path( 'inc/emails.php' );
 require get_theme_file_path( 'inc/email-layout.php' );

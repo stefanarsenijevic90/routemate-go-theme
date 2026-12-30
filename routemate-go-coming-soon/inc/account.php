@@ -139,6 +139,10 @@ add_action( 'wp_loaded', function () {
 		wc_add_notice( 'Your session expired. Please try again.', 'error' );
 		return;
 	}
+	if ( ( 'register' === $action || 'resend' === $action ) && ! rmg_ts_ok() ) {
+		wc_add_notice( RMG_TS_MSG, 'error' );
+		return;
+	}
 	if ( 'register' === $action ) {
 		$in    = array();
 		foreach ( array( 'first_name', 'last_name', 'email' ) as $k ) {
@@ -231,6 +235,16 @@ add_action( 'wp_loaded', function () {
 	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce-lost-password-nonce'] ) ), 'lost_password' ) ) {
 		return;
 	}
+	if ( ! rmg_ts_ok() ) {
+		// Preusmerenje, da WooCommerce posle ovoga ne bi ipak poslao mejl.
+		// Gost bez sesije bi izgubio poruku pri preusmerenju.
+		if ( WC()->session && ! WC()->session->has_session() ) {
+			WC()->session->set_customer_session_cookie( true );
+		}
+		wc_add_notice( RMG_TS_MSG, 'error' );
+		wp_safe_redirect( wc_lostpassword_url() );
+		exit;
+	}
 	if ( ! rmg_throttled( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) ) ) {
 		WC_Shortcode_My_Account::retrieve_password();
 	}
@@ -247,7 +261,7 @@ add_action( 'validate_password_reset', function ( $errors ) {
 
 add_filter( 'login_errors', function ( $message ) {
 	if ( isset( $_POST['woocommerce-login-nonce'] ) ) { // phpcs:ignore
-		return 'Incorrect email or password.';
+		return false !== strpos( $message, RMG_TS_MSG ) ? RMG_TS_MSG : 'Incorrect email or password.';
 	}
 	return $message;
 } );

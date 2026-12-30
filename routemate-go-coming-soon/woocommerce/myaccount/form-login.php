@@ -28,7 +28,7 @@ if ( isset( $_GET['password-reset'] ) ) { // phpcs:ignore
 	<input type="hidden" name="rmg_auth" value="verify"><?php wp_nonce_field( 'rmg_auth', '_rmg', false ); ?>
 	<button type="submit" class="rm-btn">Verify email</button>
 </form>
-<form method="post" class="rm-auth__foot"><span>Didn't receive a code?</span><input type="hidden" name="rmg_auth" value="resend"><?php wp_nonce_field( 'rmg_auth', '_rmg', false ); ?><button type="submit" class="rm-link">Resend code</button></form>
+<form method="post" class="rm-auth__foot"><span>Didn't receive a code?</span><?php echo rmg_ts_field( 'resend' ); // phpcs:ignore ?><input type="hidden" name="rmg_auth" value="resend"><?php wp_nonce_field( 'rmg_auth', '_rmg', false ); ?><button type="submit" class="rm-link">Resend code</button></form>
 <p class="rm-auth__foot"><a class="rm-link" href="<?php echo esc_url( rmg_account_url( 'register' ) ); ?>">Change email address</a></p>
 	<?php
 
@@ -45,6 +45,7 @@ if ( isset( $_GET['password-reset'] ) ) { // phpcs:ignore
 	<p class="rm-auth__hint">Use at least 8 characters.</p>
 	<?php rmg_field( 'password_confirm', 'Confirm password', 'password', 'autocomplete="new-password" minlength="8" required' ); ?>
 	<p class="rm-auth__legal">By creating an account, you agree to our <a href="<?php echo esc_url( home_url( '/terms-of-use/' ) ); ?>">Terms of Use</a> and <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</p>
+	<?php echo rmg_ts_field( 'register' ); // phpcs:ignore ?>
 	<input type="hidden" name="rmg_auth" value="register"><?php wp_nonce_field( 'rmg_auth', '_rmg', false ); ?>
 	<button type="submit" class="rm-btn">Create account</button>
 </form>
@@ -62,6 +63,7 @@ if ( isset( $_GET['password-reset'] ) ) { // phpcs:ignore
 		<label class="rm-auth__check"><input type="checkbox" name="rememberme" value="forever"> Remember me</label>
 		<a class="rm-link" href="<?php echo esc_url( wc_lostpassword_url() ); ?>">Forgot password?</a>
 	</div>
+	<?php echo rmg_ts_field( 'login' ); // phpcs:ignore ?>
 	<?php wp_nonce_field( 'woocommerce-login', 'woocommerce-login-nonce' ); ?>
 	<button type="submit" class="rm-btn" name="login" value="Log in">Log in</button>
 </form>
