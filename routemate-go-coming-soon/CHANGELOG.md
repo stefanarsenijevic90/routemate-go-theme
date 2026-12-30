@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.10.0
+- Panel: tab „Subscriptions“ (samo vizuelno, prazno stanje).
+- Ograničenje slanja mejlova i po primaocu, ne samo po IP adresi.
+
 ## 3.9.4
 - Razmak slova -0.2px za text style 24px/28px 600.
 

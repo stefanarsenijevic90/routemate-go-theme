@@ -1,7 +1,7 @@
 <?php
 /**
  * Korisnički panel (prijavljen), 1:1 po dizajnerovom RouteMate-GO-Account-UI, na WooCommerce podacima.
- * Namerno izostavljeno: pretplate (vodi ih aplikacija), sačuvane kartice, povraćaji, PDF faktura,
+ * Namerno izostavljeno: pretplate (samo prazan prikaz), sačuvane kartice, povraćaji, PDF faktura,
  * 2FA i podešavanja mejlova.
  */
 defined( 'ABSPATH' ) || exit;
@@ -10,6 +10,7 @@ add_filter( 'woocommerce_account_menu_items', function () {
 	return array(
 		'dashboard'       => 'Dashboard',
 		'orders'          => 'Orders',
+		'plans'           => 'Subscriptions',
 		'edit-address'    => 'Addresses',
 		'edit-account'    => 'Settings',
 		'help'            => 'Help & support',
@@ -18,14 +19,16 @@ add_filter( 'woocommerce_account_menu_items', function () {
 }, 20 );
 
 add_filter( 'woocommerce_get_query_vars', function ( $vars ) {
-	$vars['help'] = 'help';
+	$vars['help']  = 'help';
+	$vars['plans'] = 'plans';
 	return $vars;
 } );
 add_action( 'init', function () {
 	add_rewrite_endpoint( 'help', EP_ROOT | EP_PAGES );
-	if ( '1' !== get_option( 'rmg_rewrite' ) ) {
+	add_rewrite_endpoint( 'plans', EP_ROOT | EP_PAGES );
+	if ( '2' !== get_option( 'rmg_rewrite' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'rmg_rewrite', '1' );
+		update_option( 'rmg_rewrite', '2' );
 	}
 }, 20 );
 
@@ -65,6 +68,7 @@ function rmg_acc_icon( $key ) {
 		'orders'          => 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
 		'edit-address'    => 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zm2.5-11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
 		'edit-account'    => 'M4 7h5m5 0h6M4 17h9m5 0h2M14 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+		'plans'           => 'M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5',
 		'help'            => 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17h.1',
 		'customer-logout' => 'M10 3H4v18h6M9 12h13m-5-5 5 5-5 5',
 		'next'            => 'm9 6 6 6-6 6',
@@ -195,6 +199,11 @@ function rmg_address_panel( $title, $html, $action = '' ) {
 
 /* ---------- Help ---------- */
 
+/* Pretplate su za sada samo vizuelne (prazno stanje iz dizajna). Ukloniti ako se pretplate ne uvedu do puštanja shopa. */
+add_action( 'woocommerce_account_plans_endpoint', function () {
+	rmg_panel( 'Tracker plans', '<div class="m-empty">' . rmg_acc_icon( 'plans' ) . 'No active subscriptions<span>Device plans are activated in the app.</span><a class="m-secondary" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">Shop trackers</a></div>' );
+	rmg_panel( 'Billing history', '<div class="m-empty">' . rmg_acc_icon( 'orders' ) . 'No billing history</div>' );
+} );
 add_action( 'woocommerce_account_help_endpoint', function () {
 	// Nacrt tekstova: potvrditi pre puštanja.
 	$faq = array(
@@ -286,7 +295,7 @@ add_action( 'template_redirect', function () {
 		if ( ! is_email( $email ) || strtolower( $email ) === strtolower( $user->user_email ) ) {
 			$fail( 'Enter a different, valid email address.', 'email' );
 		}
-		if ( rmg_throttled() ) {
+		if ( rmg_throttled( $email ) ) {
 			$fail( 'Too many attempts. Please try again in an hour.', 'email' );
 		}
 		$data = array( 'email' => $email );

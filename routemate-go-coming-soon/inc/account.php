@@ -90,14 +90,21 @@ function rmg_reg_cookie( $token ) {
 	$_COOKIE[ RMG_REG_COOKIE ] = $token;
 }
 
-/* Ograničenje po IP adresi, da forma ne može da se zloupotrebi za slanje mejlova. */
-function rmg_throttled() {
-	$key = 'rmg_ip_' . md5( WC_Geolocation::get_ip_address() );
-	$n   = (int) get_transient( $key );
-	if ( $n >= 12 ) {
-		return true;
+/* Ograničenje po IP adresi i po primaocu, da forma ne može da se zloupotrebi za slanje mejlova.
+   IP adresa može da se lažira zaglavljem, pa ograničenje po primaocu štiti pojedinačnu adresu. */
+function rmg_throttled( $email = '' ) {
+	$limits = array( 'rmg_ip_' . md5( WC_Geolocation::get_ip_address() ) => 12 );
+	if ( '' !== $email ) {
+		$limits[ 'rmg_to_' . md5( strtolower( $email ) ) ] = 6;
 	}
-	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
+	foreach ( $limits as $key => $max ) {
+		if ( (int) get_transient( $key ) >= $max ) {
+			return true;
+		}
+	}
+	foreach ( $limits as $key => $max ) {
+		set_transient( $key, (int) get_transient( $key ) + 1, HOUR_IN_SECONDS );
+	}
 	return false;
 }
 
@@ -147,7 +154,7 @@ add_action( 'wp_loaded', function () {
 			wc_add_notice( 'Use at least 8 characters.', 'error' );
 		} elseif ( $pass !== $again ) {
 			wc_add_notice( 'Passwords do not match.', 'error' );
-		} elseif ( rmg_throttled() ) {
+		} elseif ( rmg_throttled( $in['email'] ) ) {
 			wc_add_notice( 'Too many attempts. Please try again in an hour.', 'error' );
 		}
 		if ( wc_notice_count( 'error' ) ) {
@@ -175,7 +182,7 @@ add_action( 'wp_loaded', function () {
 	if ( 'resend' === $action ) {
 		if ( time() - $data['sent'] < 60 ) {
 			wc_add_notice( 'Please wait a minute before asking for a new code.', 'error' );
-		} elseif ( $data['sends'] >= 5 || rmg_throttled() ) {
+		} elseif ( $data['sends'] >= 5 || rmg_throttled( $data['email'] ) ) {
 			wc_add_notice( 'Too many attempts. Please try again in an hour.', 'error' );
 		} elseif ( rmg_send_code( $data ) ) {
 			rmg_reg_save( $data, $token );
@@ -224,7 +231,7 @@ add_action( 'wp_loaded', function () {
 	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce-lost-password-nonce'] ) ), 'lost_password' ) ) {
 		return;
 	}
-	if ( ! rmg_throttled() ) {
+	if ( ! rmg_throttled( sanitize_text_field( wp_unslash( $_POST['user_login'] ) ) ) ) {
 		WC_Shortcode_My_Account::retrieve_password();
 	}
 	wc_clear_notices();

@@ -6,8 +6,8 @@ defined( 'ABSPATH' ) || exit;
 $user     = wp_get_current_user();
 $items    = wc_get_account_menu_items();
 $active   = 'dashboard';
-foreach ( array( 'orders', 'view-order', 'edit-address', 'edit-account', 'help' ) as $e ) {
-	if ( is_wc_endpoint_url( $e ) || ( 'help' === $e && isset( $GLOBALS['wp']->query_vars['help'] ) ) ) {
+foreach ( array( 'orders', 'view-order', 'plans', 'edit-address', 'edit-account', 'help' ) as $e ) {
+	if ( is_wc_endpoint_url( $e ) || ( in_array( $e, array( 'help', 'plans' ), true ) && isset( $GLOBALS['wp']->query_vars[ $e ] ) ) ) {
 		$active = 'view-order' === $e ? 'orders' : $e;
 	}
 }
