@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.14.3
+- 404 stranica kao ekran „Payment failed“ (dizajner), sa drugom ikonicom i tekstom.
+
 ## 3.14.2
 - Checkout: kvačica za uslove poravnata sa tekstom.
 - Kad je sajt javan, nepostojeća adresa prikazuje „Page not found“ umesto Coming Soon.

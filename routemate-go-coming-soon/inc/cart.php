@@ -268,7 +268,7 @@ add_shortcode( 'rmg_not_found', function () {
 	ob_start();
 	?>
 <div class="rm-buy rm-buy--center">
-	<div class="rm-center">
+	<div class="rm-center rm-center--failed">
 		<div class="rm-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.2 15.2 20 20"/></svg></div>
 		<div><h1>Page not found</h1><p>The page you are looking for does not exist or has moved.</p></div>
 		<a class="rm-pill" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Go to the shop</a>
