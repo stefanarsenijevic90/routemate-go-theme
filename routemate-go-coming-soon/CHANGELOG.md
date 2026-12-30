@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.12.1
+- Potvrda porudžbine: nove slike uređaja za vozila i ljubimce.
+
 ## 3.12.0
 - Galerija proizvoda po v241: slike iz WooCommerce Product gallery, sa thumbnail-ovima i alt tekstovima.
 - Senke uređaja na /home/ prilagođene novim slikama.
