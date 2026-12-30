@@ -1,0 +1,31 @@
+/* Scoped styles for the page body. */
+#missing-page{--type-button-m:600 16px/24px 'Geist RM',Geist,Arial,sans-serif;--type-button-l:600 18px/24px 'Geist RM',Geist,Arial,sans-serif;color:var(--on-light-100,#18181a)}
+#missing-page .m-secondary{background:var(--soft,#f5f5f9);border-radius:99px}
+#missing-page .m-secondary:hover{background:#eff0f4}
+#missing-page .pill{background:var(--blue,#006bff);border-radius:999px;color:white}
+#missing-page .pill:hover{background:#0057db}
+#missing-page .pill:active{background:#003da6}
+#missing-page .buttons a{text-decoration:none}
+#missing-page{display:flex;box-sizing:border-box;width:100%;min-height:calc(100svh - var(--rm-header-h,72px) - var(--wp-admin--admin-bar--height,0px));flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 9vh;overflow:hidden}
+#missing-page .map{width:min(980px,100%,118vh);height:auto;display:block;margin-bottom:8px}
+#missing-title{font:600 56px/60px 'Geist RM',Geist,Arial,sans-serif;letter-spacing:-.04em;margin:0 16px;outline:none}
+#missing-page p{font:400 18px/26px 'Geist RM',Geist,Arial,sans-serif;color:var(--muted,#626267);margin:16px 24px 32px;max-width:520px}
+#missing-page .buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#missing-page .buttons a{display:inline-flex;align-items:center}
+@media(max-width:1279px){#missing-title{font-size:48px;line-height:52px}}
+@media(max-width:1023px){#missing-title{font-size:40px;line-height:44px}#missing-page .map{margin-bottom:24px}}
+@media(max-width:767px){
+ #missing-page{padding-bottom:10vh}
+ #missing-page .map{width:125%;max-width:770px}
+ #missing-title{font-size:36px;line-height:40px;max-width:340px;text-wrap:balance}
+ #missing-page p{font-size:16px;line-height:24px;max-width:340px;text-wrap:balance;margin:14px 20px 26px}
+ #missing-page .buttons{gap:8px}
+}
+#missing-page .buttons a{height:48px;padding:0 24px;font:var(--type-button-m);letter-spacing:0;white-space:nowrap}
+@media(min-width:1441px){
+ #missing-page .buttons a{height:56px;padding-inline:32px;font:var(--type-button-l)}
+}
+#missing-page .buttons a{box-sizing:border-box;justify-content:center}
+#missing-page .m-secondary,#missing-page .m-secondary:hover{color:var(--on-light-100,#18181a)}
+#missing-page .pill,#missing-page .pill:hover{color:#fff}
+#missing-page .buttons a:focus-visible{outline:3px solid #006bff;outline-offset:4px}

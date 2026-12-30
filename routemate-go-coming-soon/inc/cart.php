@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( function_exists( 'is_cart' ) && ( is_cart() || ( is_404() && rmg_sees_site() ) || is_page( 'app' ) ) ) {
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_page( 'app' ) ) ) {
 		wp_enqueue_style( 'rmg-cart', get_theme_file_uri( 'assets/css/cart.css' ), array( 'rmg-shop' ), RMG_VER );
 		wp_enqueue_style( 'rmg-purchase', get_theme_file_uri( 'assets/css/purchase.css' ), array( 'rmg-cart' ), RMG_VER );
 		wp_enqueue_script( 'rmg-cart', get_theme_file_uri( 'assets/js/cart.js' ), array(), RMG_VER, true );
@@ -263,18 +263,19 @@ function rmg_line_image( $product ) {
 	return $product->get_image( 'medium', array( 'class' => 'rm-fit', 'style' => $style ) );
 }
 
-/* 404 kad je sajt javan: raspored kao prazna korpa. */
+/* 404: dizajnerov sadržaj (v243), header i footer sajta ostaju. */
 add_shortcode( 'rmg_not_found', function () {
-	ob_start();
-	?>
-<div class="rm-buy rm-buy--center">
-	<div class="rm-center rm-center--failed">
-		<div class="rm-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.2 15.2 20 20"/></svg></div>
-		<div><h1>Page not found</h1><p>The page you are looking for does not exist or has moved.</p></div>
-		<a class="rm-pill" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Go to the shop</a>
-		<a class="rm-link rm-link--m" href="<?php echo esc_url( home_url( '/' ) ); ?>">Back to home page</a>
-	</div>
-</div>
-	<?php
-	return ob_get_clean();
+	// phpcs:ignore WordPress.WP.AlternativeFunctions
+	return strtr( file_get_contents( get_theme_file_path( 'content/404-main.html' ) ), array(
+		'{{SHOP}}' => esc_url( home_url( '/shop/' ) ),
+		'{{HOME}}' => esc_url( home_url( '/' ) ),
+	) );
 } );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_404() && rmg_sees_site() ) {
+		wp_enqueue_style( 'rmg-404', get_theme_file_uri( 'assets/css/404.css' ), array( 'rmg-shop' ), RMG_VER );
+		wp_enqueue_script( 'rmg-404', get_theme_file_uri( 'assets/js/404.js' ), array(), RMG_VER, true );
+	}
+}, 30 );
+
