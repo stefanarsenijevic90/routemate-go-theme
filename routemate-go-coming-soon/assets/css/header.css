@@ -132,7 +132,7 @@ html:has(dialog[open]){overflow: hidden;}
 .rm-hd.flat .tracker:nth-child(3){--rise-index:2}
 .rm-hd.flat .catalog[inert] .tracker{--card-reveal:320ms var(--ease); opacity:0; translate:0 var(--rise-distance);}
 .rm-hd.flat .catalog:not([inert]) .tracker:focus-visible{--card-reveal:0s linear;}
-.rm-hd .tracker img{width: 100%; aspect-ratio: 1.95; object-fit: cover; object-position: center 60%;}
+.rm-hd .tracker img{width: 100%; aspect-ratio: 2; object-fit: cover; object-position: center 60%;}
 .rm-hd .tracker-copy{display:grid;gap:8px;padding:clamp(16px,1.55vw,24px);width:100%}
 .rm-hd .tracker-title{display:flex; align-items:center; justify-content:space-between; font:var(--type-card); letter-spacing:var(--ls-card);}
 .rm-hd .tracker-description{font:var(--type-body-m);color:var(--muted);text-wrap:pretty}
