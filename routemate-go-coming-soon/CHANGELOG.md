@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.14.4
+- 404 stranica se vidi i preko preview linka i kad si prijavljen (ranije samo kad je sajt javan).
+
 ## 3.14.3
 - 404 stranica kao ekran „Payment failed“ (dizajner), sa drugom ikonicom i tekstom.
 

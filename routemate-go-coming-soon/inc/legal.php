@@ -88,13 +88,18 @@ add_action( 'admin_init', function () {
 	}, 'reading' );
 } );
 
-/* Kad je sajt javan, nepostojeća adresa ne sme da prikaže Coming Soon. */
+/* Ko vidi sajt: svi kad je javan, a pre toga prijavljeni i oni sa preview linkom. */
+function rmg_sees_site() {
+	return rmg_is_live() || is_user_logged_in() || rmg_has_preview_access();
+}
+
+/* Njima nepostojeća adresa ne sme da prikaže Coming Soon. */
 add_filter( '404_template_hierarchy', function ( $templates ) {
-	return rmg_is_live() ? array( '404-live.php' ) : $templates;
+	return rmg_sees_site() ? array( '404-live.php' ) : $templates;
 } );
 add_action( 'template_redirect', function () {
 	$shop = function_exists( 'is_woocommerce' ) && is_woocommerce();
-	if ( rmg_is_live() && ! $shop && ( is_search() || is_archive() || is_singular( 'post' ) || ( is_home() && ! is_front_page() ) ) ) {
+	if ( rmg_sees_site() && ! $shop && ( is_search() || is_archive() || is_singular( 'post' ) || ( is_home() && ! is_front_page() ) ) ) {
 		global $wp_query;
 		$wp_query->set_404();
 		status_header( 404 );
