@@ -227,3 +227,4 @@ body .rmh .pd-feature button{letter-spacing:var(--rm-ls-24)!important}
 .rm-main.rm-page h2.wp-block-heading{font-size:22px;line-height:28px;margin:32px 0 8px}
 .rm-main.rm-page h3.wp-block-heading{font-size:18px;line-height:24px;margin:24px 0 8px}
 .rm-main.rm-page .wp-block-post-content p{margin:0 0 12px}
+.rm-main.rm-page .wp-block-post-content ul{margin:0 0 12px}

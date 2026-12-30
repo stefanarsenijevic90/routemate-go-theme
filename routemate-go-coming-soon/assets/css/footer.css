@@ -130,3 +130,4 @@ html:has(.rm-plans[open]){overflow:hidden}
 .rm-ft .rm-plans__cta:hover{background:#0057db;color:#fff}
 .rm-ft .rm-plans__cta:active{background:#003da6}
 @media(max-width:767px){.rm-ft .rm-plans__body{padding:28px 20px}.rm-ft .rm-plans__cta{padding:0 16px}}
+@media (max-width:767px){.rm-ft .policies{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-self:stretch;justify-items:start}.rm-ft .policies a{justify-content:flex-start;text-align:left}.rm-ft .policies a+a{border-left:0;padding-left:0}}

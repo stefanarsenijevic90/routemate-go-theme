@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.14.1
+- Komentari isključeni svuda (recenzije proizvoda ostaju po WooCommerce podešavanju).
+- Footer na telefonu: pravni linkovi u mreži 2×2.
+- Pravne stranice: razmak posle liste.
+
 ## 3.14.0
 - Redni brojevi porudžbina od 1001, za porudžbine napravljene dok je „Sajt je javan“.
 
