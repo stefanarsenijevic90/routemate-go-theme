@@ -455,26 +455,35 @@ add_filter( 'woocommerce_customer_default_location_array', function ( $location 
 } );
 
 /* Apple Pay / Google Pay stižu iz Stripe-a sa zakašnjenjem. Do tada na njihovom mestu stoje
-   pilule iste veličine i boje, koje prava dugmad zamene. Uređaj na kom se nisu pojavila ih više ne vidi. */
+   dugmad iz dizajna, preko kojih prava meko izrone. Uređaj na kom se nisu pojavila ih više ne vidi. */
 function rmg_express_wait() {
-	$stripe = (array) get_option( 'woocommerce_stripe_settings', array() );
-	$theme  = (string) ( $stripe['express_checkout_button_theme'] ?? $stripe['payment_request_button_theme'] ?? '' );
+	$icons = get_template_directory_uri() . '/assets/img/pay/express-';
 	?>
-<div class="rm-xco__wait<?php echo false !== strpos( $theme, 'light' ) ? ' is-light' : ''; ?>" aria-hidden="true"></div>
+<div class="rm-xco__wait" aria-hidden="true" data-icons="<?php echo esc_url( $icons ); ?>"></div>
 <script>
 (function(){
 var box=document.currentScript.parentNode,wait=box.querySelector('.rm-xco__wait'),key='rmgWallets',saved=null,start=Date.now(),first=0;
 try{saved=localStorage.getItem(key)}catch(e){}
-var expect=saved===null?2:Math.min(2,+saved||0);
-function save(n){try{localStorage.setItem(key,n)}catch(e){}}
-if(expect){wait.innerHTML=new Array(expect+1).join('<i></i>');box.classList.add('is-wait')}
+var list=(saved===null||+saved>0)?['apple','google']:String(saved).split(',').filter(function(w){return w==='apple'||w==='google'});
+function save(v){try{localStorage.setItem(key,v)}catch(e){}}
+list.forEach(function(w){
+var i=document.createElement('i'),img=new Image();
+i.className='is-'+w;img.src=wait.getAttribute('data-icons')+w+'.svg?v=1';img.alt='';
+i.appendChild(img);wait.appendChild(i);
+});
+if(list.length){box.classList.add('is-wait')}
 var timer=setInterval(function(){
-var el=box.querySelector('#wc-stripe-express-checkout-element'),n=0,time=Date.now()-start;
-if(el&&el.style.display!=='none'){n=[].filter.call(el.children,function(c){return c.getBoundingClientRect().height>20}).length}
+var el=box.querySelector('#wc-stripe-express-checkout-element'),shown=[],time=Date.now()-start;
+if(el&&el.style.display!=='none'){shown=[].filter.call(el.children,function(c){return c.getBoundingClientRect().height>20})}
+var n=shown.length;
 if(n&&!first){first=Date.now()}
-if(n&&((expect&&n>=expect)||Date.now()-first>1500)){clearInterval(timer);box.classList.remove('is-wait');save(n);return}
+if(n&&((list.length&&n>=list.length)||Date.now()-first>1500)){
+clearInterval(timer);
+save(shown.map(function(c){return /applePay$/.test(c.id)?'apple':/googlePay$/.test(c.id)?'google':''}).filter(Boolean).join(',')||'0');
+box.classList.add('is-in');setTimeout(function(){box.classList.remove('is-wait','is-in')},300);return;
+}
 if(!n&&time>6000){box.classList.remove('is-wait')}
-if(!n&&time>20000){clearInterval(timer);save(0)}
+if(!n&&time>20000){clearInterval(timer);save('0')}
 },100);
 })();
 </script>
