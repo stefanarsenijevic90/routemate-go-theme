@@ -25,14 +25,44 @@ function rmg_home_collect( $blocks, &$found ) {
 	}
 }
 
+/* Podaci za prozor proizvoda (v250): 6-mesečni paket iz iste varijacije koja ide u korpu. */
+function rmg_home_quick( $slug ) {
+	$desc    = array(
+		'vehicles' => 'Track your vehicle in real time and get an alert when it leaves a zone you set. A strong magnet keeps the tracker in place, with no wiring required.',
+		'kids'     => 'See your child’s location in the app and get alerts when they arrive at school or come home.',
+		'pets'     => 'Follow your pet’s location in real time and get an alert if they leave a zone you set.',
+	);
+	$out     = array( 'desc' => $desc[ $slug ], 'plan' => null );
+	$names   = array( 'vehicles' => 'vehicle-gps-tracker', 'kids' => 'kids-gps-tracker', 'pets' => 'pet-gps-tracker' );
+	$post    = get_page_by_path( $names[ $slug ], OBJECT, 'product' );
+	$product = $post && 'publish' === $post->post_status && function_exists( 'wc_get_product' ) ? wc_get_product( $post->ID ) : null;
+	$plans   = $product && function_exists( 'rmg_product_plans' ) ? rmg_product_plans( $product ) : array();
+	if ( isset( $plans[6] ) ) {
+		$out['plan'] = array(
+			'product'   => $product->get_id(),
+			'variation' => $plans[6]['id'],
+			'value'     => $plans[6]['value'],
+			'price'     => '$' . number_format( $plans[6]['price'], 2, '.', ',' ),
+		);
+	}
+	return $out;
+}
+
 /* Cela stranica se ispisuje dizajnerovim HTML-om (inc/home-view.php). */
 function rmg_home_render( $found ) {
 	$fields = require get_theme_file_path( 'inc/home-fields.php' );
 	$t      = static function ( $key ) use ( $found, $fields ) {
 		return wp_kses_post( isset( $found[ $key ] ) ? $found[ $key ] : $fields[ $key ] );
 	};
-	$pic    = static function ( $key ) use ( $found, $fields ) {
-		if ( ! empty( $found[ $key ][0] ) ) {
+	// Slike zamenjene u v252: sačuvani blokovi još pamte staro ime. Ako je urednik stavio svoju sliku, ostaje njegova.
+	$replaced = array(
+		'stage-kids'    => 'rmg-home-stage-kids.webp',
+		'story-2-image' => 'rmg-story-pets-run.webp',
+		'case-1-image'  => 'rmg-solutions-vehicles-driveway.webp',
+	);
+	$pic    = static function ( $key ) use ( $found, $fields, $replaced ) {
+		$old = isset( $replaced[ $key ] ) && ! empty( $found[ $key ][0] ) && wp_basename( strtok( $found[ $key ][0], '?' ) ) === $replaced[ $key ];
+		if ( ! $old && ! empty( $found[ $key ][0] ) ) {
 			return rmg_block_img( $found[ $key ][0], $found[ $key ][1] );
 		}
 		return rmg_media( $fields[ $key ][0], $fields[ $key ][1] );
@@ -72,7 +102,7 @@ function rmg_home_render( $found ) {
 			'heroAlt'  => $alt( "hero-$slug" ),
 			'stageAlt' => $alt( "stage-$slug" ),
 			'url'    => rmg_product_url( $slug ),
-		);
+		) + rmg_home_quick( $slug );
 	}
 	$data = array( 'app' => $app, 'data' => $products );
 	return $html . '<script type="application/json" id="rmg-home-data">' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';

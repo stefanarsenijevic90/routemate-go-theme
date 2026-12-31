@@ -485,6 +485,43 @@ document.addEventListener('keydown', e => {
 function goToProduct(index) {
   window.location.href = data[index].url;
 }
+
+// v250: ikonica na fotografiji otvara prozor proizvoda.
+(() => {
+  const box = $('.rmh-product');
+  if (!box) return;
+  const panel = box.querySelector('.rmh-product__panel');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let index = 0, opener = null;
+  function open(i, from) {
+    index = i; opener = from;
+    const d = data[i], plan = d.plan;
+    panel.innerHTML = '<div class="studio"><img src="' + esc(d.device) + '" alt=""></div><div class="modalbody"><h2 id="rmh-product-title">GPS tracker for ' + esc(d.slug) + '</h2><p>' + esc(d.desc) + '</p>'
+      + '<div class="summary"><span>Device + 6-month plan</span><strong>' + (plan ? esc(plan.price) : 'Currently unavailable') + '</strong></div>'
+      + '<div class="product-actions"><button type="button" class="pill" data-action="view">Order now</button><button type="button" class="pill" data-action="add"' + (plan ? '' : ' disabled') + '>Add to cart</button></div></div>';
+    box.showModal();
+    box.scrollTop = 0;
+  }
+  function add() {
+    const d = data[index], plan = d.plan, form = document.createElement('form');
+    form.method = 'post'; form.action = d.url; form.hidden = true;
+    const fields = {'add-to-cart': plan.product, product_id: plan.product, variation_id: plan.variation, 'attribute_pa_starter-package': plan.value, quantity: 1, rmg_go: 'cart'};
+    Object.keys(fields).forEach(name => { const input = document.createElement('input'); input.name = name; input.value = fields[name]; form.appendChild(input); });
+    document.body.appendChild(form);
+    form.submit();
+  }
+  $$('.case-pin').forEach(pin => pin.addEventListener('click', () => open(data.findIndex(p => p.slug === pin.dataset.icon), pin)));
+  box.addEventListener('click', e => {
+    if (e.target === box) { box.close(); return; }
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('close')) box.close();
+    else if (b.dataset.action === 'view') { box.close(); goToProduct(index); }
+    else if (b.dataset.action === 'add' && !b.disabled) { b.disabled = true; add(); }
+  });
+  box.addEventListener('close', () => { if (opener) opener.focus({preventScroll: true}); });
+  window.addEventListener('pageshow', e => { if (e.persisted && box.open) box.close(); });
+})();
 reduce.onchange = () => {
   paused = reduce.matches;
   playIcon();

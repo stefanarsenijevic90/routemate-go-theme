@@ -291,3 +291,4 @@ require get_theme_file_path( 'inc/home.php' );
 require get_theme_file_path( 'inc/product.php' );
 require get_theme_file_path( 'inc/product-content.php' );
 require get_theme_file_path( 'inc/app.php' );
+require get_theme_file_path( 'inc/seo.php' );

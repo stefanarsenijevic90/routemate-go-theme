@@ -53,17 +53,17 @@ defined( 'ABSPATH' ) || exit;
 <section aria-label="Tracker stories" aria-roledescription="carousel" class="stories wrap">
 <div aria-live="polite" class="story-window">
 <article class="story">
-<img alt="<?php echo esc_attr( $alt( 'story-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-1-image' ) ); ?>"/>
+<img class="kids-story-photo" alt="<?php echo esc_attr( $alt( 'story-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-1-image' ) ); ?>"/>
 <div><h2><?php echo $t( 'story-1-title' ); ?></h2><p><?php echo $t( 'story-1-text' ); ?></p>
 <button class="pill" data-shop="1"><?php echo $t( 'story-1-button' ); ?></button></div>
 </article>
 <article class="story" inert="">
-<img alt="<?php echo esc_attr( $alt( 'story-2-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-2-image' ) ); ?>"/>
+<img class="pets-story-photo" alt="<?php echo esc_attr( $alt( 'story-2-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-2-image' ) ); ?>"/>
 <div><h2><?php echo $t( 'story-2-title' ); ?></h2><p><?php echo $t( 'story-2-text' ); ?></p>
 <button class="pill" data-shop="2"><?php echo $t( 'story-2-button' ); ?></button></div>
 </article>
 <article class="story" inert="">
-<img alt="<?php echo esc_attr( $alt( 'story-3-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-3-image' ) ); ?>"/>
+<img class="vehicles-story-photo" alt="<?php echo esc_attr( $alt( 'story-3-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'story-3-image' ) ); ?>"/>
 <div><h2><?php echo $t( 'story-3-title' ); ?></h2><p><?php echo $t( 'story-3-text' ); ?></p>
 <button class="pill" data-shop="0"><?php echo $t( 'story-3-button' ); ?></button></div>
 </article>
@@ -89,7 +89,7 @@ defined( 'ABSPATH' ) || exit;
 <button aria-controls="cases-0" aria-pressed="true" data-icon="vehicles"><?php echo $t( 'switch-1' ); ?></button><button aria-controls="cases-1" aria-pressed="false" data-icon="kids"><?php echo $t( 'switch-2' ); ?></button><button aria-controls="cases-2" aria-pressed="false" data-icon="pets"><?php echo $t( 'switch-3' ); ?></button>
 </div>
 <div class="cases" id="cases-0">
-<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-1-image' ) ); ?>"/><span data-icon="vehicles"></span></div>
+<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-1-image' ) ); ?>"/><button type="button" class="case-pin" data-icon="vehicles" aria-label="View Vehicle GPS Tracker" aria-haspopup="dialog"></button></div>
 <div class="questions">
 <div class="case-question"><button aria-controls="case-answer-0" aria-expanded="true" type="button"><?php echo $t( 'case-1-q1' ); ?><i data-icon="plus"></i></button><div aria-hidden="false" class="pd-answer" id="case-answer-0"><div><p><?php echo $t( 'case-1-a1' ); ?></p></div></div></div>
 <div class="case-question"><button aria-controls="case-answer-1" aria-expanded="false" type="button"><?php echo $t( 'case-1-q2' ); ?><i data-icon="plus"></i></button><div aria-hidden="true" class="pd-answer" id="case-answer-1" inert=""><div><p><?php echo $t( 'case-1-a2' ); ?></p></div></div></div>
@@ -97,7 +97,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 </div>
 <div class="cases" hidden="" id="cases-1">
-<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-2-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-2-image' ) ); ?>"/><span data-icon="kids"></span></div>
+<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-2-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-2-image' ) ); ?>"/><button type="button" class="case-pin" data-icon="kids" aria-label="View Kids GPS Tracker" aria-haspopup="dialog"></button></div>
 <div class="questions">
 <div class="case-question"><button aria-controls="case-answer-3" aria-expanded="true" type="button"><?php echo $t( 'case-2-q1' ); ?><i data-icon="plus"></i></button><div aria-hidden="false" class="pd-answer" id="case-answer-3"><div><p><?php echo $t( 'case-2-a1' ); ?></p></div></div></div>
 <div class="case-question"><button aria-controls="case-answer-4" aria-expanded="false" type="button"><?php echo $t( 'case-2-q2' ); ?><i data-icon="plus"></i></button><div aria-hidden="true" class="pd-answer" id="case-answer-4" inert=""><div><p><?php echo $t( 'case-2-a2' ); ?></p></div></div></div>
@@ -105,7 +105,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 </div>
 <div class="cases" hidden="" id="cases-2">
-<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-3-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-3-image' ) ); ?>"/><span data-icon="pets"></span></div>
+<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-3-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-3-image' ) ); ?>"/><button type="button" class="case-pin" data-icon="pets" aria-label="View Pet GPS Tracker" aria-haspopup="dialog"></button></div>
 <div class="questions">
 <div class="case-question"><button aria-controls="case-answer-6" aria-expanded="true" type="button"><?php echo $t( 'case-3-q1' ); ?><i data-icon="plus"></i></button><div aria-hidden="false" class="pd-answer" id="case-answer-6"><div><p><?php echo $t( 'case-3-a1' ); ?></p></div></div></div>
 <div class="case-question"><button aria-controls="case-answer-7" aria-expanded="false" type="button"><?php echo $t( 'case-3-q2' ); ?><i data-icon="plus"></i></button><div aria-hidden="true" class="pd-answer" id="case-answer-7" inert=""><div><p><?php echo $t( 'case-3-a2' ); ?></p></div></div></div>
@@ -176,4 +176,8 @@ defined( 'ABSPATH' ) || exit;
 <div class="intro"><h2><?php echo $t( 'final-title' ); ?></h2><p class="sub"><?php echo $t( 'final-sub' ); ?></p></div>
 <a class="pill" href="<?php echo esc_url( $shop ); ?>"><?php echo $t( 'final-button' ); ?></a>
 </section>
+<dialog class="rmh-product" aria-labelledby="rmh-product-title">
+<button type="button" class="close round" data-icon="close" aria-label="Close"></button>
+<div class="rmh-product__panel"></div>
+</dialog>
 </div>
