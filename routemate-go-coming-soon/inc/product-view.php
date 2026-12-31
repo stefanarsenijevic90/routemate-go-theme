@@ -56,7 +56,8 @@ $step  = static function ( $dir, $label ) use ( $ic ) {
 			</div>
 		</div>
 	</section>
-	<section class="pd-film wrap"><video playsinline controls preload="none" aria-label="<?php echo esc_attr( $c['title'] . ' overview' ); ?>" poster="<?php echo esc_url( $d['poster'] ); ?>" src="<?php echo esc_url( $d['video'] ); ?>"></video><button type="button" aria-label="Play product overview"><?php echo $ic( 'play' ); // phpcs:ignore ?><span>Watch the overview</span></button></section>
+	<?php $film = false; // Video još nije snimljen: sekcija je sakrivena. Kad stigne, staviti true. ?>
+	<section class="pd-film wrap"<?php echo $film ? '' : ' hidden'; ?>><video playsinline controls preload="none" aria-label="<?php echo esc_attr( $c['title'] . ' overview' ); ?>" <?php if ( $film ) : ?>poster="<?php echo esc_url( $d['poster'] ); ?>" src="<?php echo esc_url( $d['video'] ); ?>"<?php endif; ?>></video><button type="button" aria-label="Play product overview"><?php echo $ic( 'play' ); // phpcs:ignore ?><span>Watch the overview</span></button></section>
 	<section class="wrap pd-cases" data-product="<?php echo esc_attr( $d['slug'] ); ?>"><div class="pd-case-head"><h2><?php echo esc_html( $c['cases_title'] ); ?></h2><div><?php echo $step( -1, 'Previous story' ) . $step( 1, 'Next story' ); // phpcs:ignore ?></div></div>
 		<?php
 		foreach ( $c['cases'] as $n => $case ) :

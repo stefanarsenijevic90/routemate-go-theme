@@ -382,3 +382,6 @@
 @media(max-width:767px){
   .pd-frame .pd-round[data-step]{display:none}
 }
+
+.pd-film[hidden]{display:none}
+.pd-film[hidden]+.pd-cases{margin-top:var(--pd-space)}
