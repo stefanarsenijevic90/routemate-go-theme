@@ -718,3 +718,5 @@ html:has(.rmh){scroll-behavior:smooth;scroll-padding-top:72px}
 .rmh .story:has(.pets-story-photo)::before{content:"";flex:none;height:var(--H)}
 .rmh .story .pets-story-photo{position:absolute;inset:auto;left:calc(0px - var(--l));top:calc(0px - var(--t));width:calc(var(--s) * 2.7126);height:calc(var(--s) * 1.8079);max-width:none;object-fit:cover;object-position:center;scale:none;transform:none;clip-path:inset(var(--t) calc(100% - var(--l) - var(--W)) calc(100% - var(--t) - var(--H) + 1px) var(--l))}
 }
+/* Telefon: Vehicles ima raniju fotografiju (auto ispred garaže), po dizajnerovom Figma frejmu (31.12.). */
+@media (max-width:767px){.rmh #cases-0 .case-photo img{object-position:90% center}.rmh #cases-0 .case-photo .case-pin{left:62%;top:43%}}

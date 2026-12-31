@@ -89,7 +89,8 @@ defined( 'ABSPATH' ) || exit;
 <button aria-controls="cases-0" aria-pressed="true" data-icon="vehicles"><?php echo $t( 'switch-1' ); ?></button><button aria-controls="cases-1" aria-pressed="false" data-icon="kids"><?php echo $t( 'switch-2' ); ?></button><button aria-controls="cases-2" aria-pressed="false" data-icon="pets"><?php echo $t( 'switch-3' ); ?></button>
 </div>
 <div class="cases" id="cases-0">
-<div class="case-photo"><img alt="<?php echo esc_attr( $alt( 'case-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-1-image' ) ); ?>"/><button type="button" class="case-pin" data-icon="vehicles" aria-label="View Vehicle GPS Tracker" aria-haspopup="dialog"></button></div>
+<div class="case-photo"><?php $sunset = false !== strpos( $src( 'case-1-image' ), 'rmg-solutions-vehicles-sunset' ); // urednikova slika ostaje svuda ?>
+<picture><?php if ( $sunset ) : ?><source media="(max-width:767px)" srcset="<?php echo esc_url( rmg_media( 'rmg-solutions-vehicles-driveway.webp' )[0] ); ?>"><?php endif; ?><img alt="<?php echo esc_attr( $sunset ? 'Car tracked with a RouteMate GO GPS tracker' : $alt( 'case-1-image' ) ); ?>" loading="lazy" src="<?php echo esc_url( $src( 'case-1-image' ) ); ?>"/></picture><button type="button" class="case-pin" data-icon="vehicles" aria-label="View Vehicle GPS Tracker" aria-haspopup="dialog"></button></div>
 <div class="questions">
 <div class="case-question"><button aria-controls="case-answer-0" aria-expanded="true" type="button"><?php echo $t( 'case-1-q1' ); ?><i data-icon="plus"></i></button><div aria-hidden="false" class="pd-answer" id="case-answer-0"><div><p><?php echo $t( 'case-1-a1' ); ?></p></div></div></div>
 <div class="case-question"><button aria-controls="case-answer-1" aria-expanded="false" type="button"><?php echo $t( 'case-1-q2' ); ?><i data-icon="plus"></i></button><div aria-hidden="true" class="pd-answer" id="case-answer-1" inert=""><div><p><?php echo $t( 'case-1-a2' ); ?></p></div></div></div>
