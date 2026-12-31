@@ -610,7 +610,7 @@ html:has(dialog[open]){overflow: hidden;}
 }
 @media (min-width:768px) and (min-height:661px) and (prefers-reduced-motion:no-preference){
 .rmh .app-show{--room:calc(100svh - var(--bar))}
-.rmh .tour-stage{top:var(--bar);transition:transform var(--nav-motion)}
+.rmh .tour-stage{top:var(--bar)}
 }
 @media (min-width:768px) and (max-width:1023px){
 .rmh .tour-stage{column-gap:4%}
@@ -654,6 +654,10 @@ html:has(dialog[open]){overflow: hidden;}
 .rmh{display:block;overflow-x:clip}
 .rmh a{text-decoration:none}
 .rmh .rmh-pin .token img{max-width:none}
+/* Centriranje uz sakriven header samo na desktopu; ispod 1024 px sekcija miruje (v245). */
+@media (min-width:1024px) and (min-height:661px) and (prefers-reduced-motion:no-preference){
+.rmh .tour-stage{transition:transform var(--nav-motion)}
 body:has(.rm-hd.nav-away) .rmh .tour-stage{transform:translateY(calc(var(--bar) / -2))}
+}
 html:has(.rmh){scroll-behavior:smooth;scroll-padding-top:72px}
 @media (min-width:1920px){.rmh #heroTitle{font-size:80px;line-height:84px}}

@@ -14,7 +14,7 @@ function rmg_product_url( $key ) {
 	return ( $p && 'publish' === $p->post_status ) ? get_permalink( $p ) : rmg_category_url( $key );
 }
 
-function rmg_menu_cards( $mobile ) {
+function rmg_menu_cards() {
 	$cards = array(
 		'vehicles' => array( 'Vehicles', 'See where your car is and get alerts if it moves unexpectedly.' ),
 		'kids'     => array( 'Kids', 'Get alerts when your child arrives at school or comes home.' ),
@@ -22,8 +22,7 @@ function rmg_menu_cards( $mobile ) {
 	);
 	$i = 0;
 	foreach ( $cards as $slug => $c ) {
-		$img = ( $mobile && 'kids' === $slug ) ? 'kids-mobile' : $slug;
-		echo '<a class="tracker" data-index="' . (int) $i++ . '" href="' . esc_url( rmg_product_url( $slug ) ) . '"><img alt="" loading="lazy" src="' . esc_url( get_theme_file_uri( "assets/img/menu/$img.webp" ) ) . '?v=216">'
+		echo '<a class="tracker" data-index="' . (int) $i++ . '" href="' . esc_url( rmg_product_url( $slug ) ) . '"><img alt="" loading="lazy" src="' . esc_url( get_theme_file_uri( "assets/img/menu/$slug.webp" ) ) . '?v=245">'
 			. '<span class="tracker-copy"><span class="tracker-title">GPS for ' . esc_html( $c[0] ) . rmg_svg( 'M4 12h16m-7-7 7 7-7 7' ) . '</span>' // phpcs:ignore
 			. '<span class="tracker-description">' . esc_html( $c[1] ) . '</span></span></a>';
 	}
@@ -51,7 +50,7 @@ function rmg_render_header( $dark = false ) {
 		echo '<a href="' . esc_url( rmg_home_url() ) . '"' . ( $is_home ? ' aria-current="page"' : '' ) . '>Home</a>';
 		echo '<button type="button" class="catalog-toggle" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" data-href="' . esc_url( $shop ) . '"' . ( $is_shop ? ' aria-current="page"' : '' ) . '>Products' . rmg_svg( 'M9.5 5l7 7-7 7' ) . '</button>'; // phpcs:ignore
 		echo '<div class="catalog" id="' . esc_attr( $id ) . '" inert><div class="catalog-grid">';
-		rmg_menu_cards( $mobile );
+		rmg_menu_cards();
 		echo '</div></div>';
 		echo '<a href="' . esc_url( home_url( '/contact/' ) ) . '"' . ( $is_contact ? ' aria-current="page"' : '' ) . '>Contact</a>';
 	};
