@@ -92,8 +92,9 @@
 .rm-buy .rm-fields .form-row:focus-within label{color:#006bff}
 .rm-buy .rm-fields .form-row:not(.is-filled):not(:focus-within) select{color:transparent}
 .rm-buy .rm-fields [id$="country_field"] .woocommerce-input-wrapper>strong{display:block;box-sizing:border-box;height:56px;padding:25px 19px 5px;border:1px solid #ddd;border-radius:14px;font-weight:400}
-.rm-main .rm-buy .rm-fields :is(.woocommerce-invalid,.has-error) .woocommerce-input-wrapper :is(input.input-text,input,select){border-color:#c72626!important}
-.rm-buy .rm-fields .has-error label{color:#c72626}
+.rm-main .rm-buy .rm-fields .has-error .woocommerce-input-wrapper :is(input.input-text,input,select){border-color:#c72626!important}
+.rm-main .rm-buy .rm-fields .has-error .woocommerce-input-wrapper :is(input.input-text,input,select):focus{box-shadow:0 0 0 1px #c72626!important}
+.rm-buy .rm-fields .has-error label,.rm-buy .rm-fields .form-row.has-error:focus-within label{color:#c72626}
 .rm-buy .rm-error{display:block;padding:6px 8px 0;color:#b32121;font-size:14px;line-height:20px}
 
 /* Dostava i plaćanje */

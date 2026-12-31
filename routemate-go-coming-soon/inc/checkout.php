@@ -115,6 +115,8 @@ function rmg_stripe_appearance() {
 			'.Input'        => $input,
 			'.Input:hover'  => array( 'border' => '1px solid #a6a6a6' ),
 			'.Input:focus'  => array( 'border' => '1px solid #006bff', 'boxShadow' => '0 0 0 1px #006bff', 'outline' => 'none' ),
+			'.Input--invalid' => array( 'border' => '1px solid #c72626', 'boxShadow' => 'none' ),
+			'.Input--invalid:focus' => array( 'border' => '1px solid #c72626', 'boxShadow' => '0 0 0 1px #c72626' ),
 			'.Label'        => array( 'color' => 'rgba(24,24,26,0.6)' ),
 			'.Label--floating' => array( 'fontSize' => '12px' ),
 			'.Label--focused' => array( 'color' => '#006bff' ),
