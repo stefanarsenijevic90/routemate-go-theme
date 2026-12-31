@@ -468,7 +468,7 @@ var list=(saved===null||+saved>0)?['apple','google']:String(saved).split(',').fi
 function save(v){try{localStorage.setItem(key,v)}catch(e){}}
 list.forEach(function(w){
 var i=document.createElement('i'),img=new Image();
-i.className='is-'+w;img.src=wait.getAttribute('data-icons')+w+'.svg?v=1';img.alt='';
+i.className='is-'+w;img.src=wait.getAttribute('data-icons')+w+'.svg?v=2';img.alt='';
 i.appendChild(img);wait.appendChild(i);
 });
 if(list.length){box.classList.add('is-wait')}

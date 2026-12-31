@@ -82,7 +82,7 @@
 .rm-buy .rm-xco__wait i.is-google{box-shadow:inset 0 0 0 1px #747775}
 .rm-buy .rm-xco__wait img{display:block;height:auto}
 .rm-buy .rm-xco__wait .is-apple img{width:57px}
-.rm-buy .rm-xco__wait .is-google img{width:61px}
+.rm-buy .rm-xco__wait .is-google img{width:62px}
 .rm-buy .rm-xco.is-wait #wc-stripe-express-checkout-element{position:absolute;top:0;left:0;right:0;opacity:0;pointer-events:none}
 .rm-buy .rm-xco.is-wait.is-in #wc-stripe-express-checkout-element{opacity:1;pointer-events:auto;transition:opacity .25s ease}
 @media (prefers-reduced-motion:reduce){.rm-buy .rm-xco.is-wait.is-in #wc-stripe-express-checkout-element{transition:none}}
