@@ -21,6 +21,7 @@ $rm_back  = is_user_logged_in() && (int) $order->get_customer_id() === get_curre
 		<div class="rm-xco">
 			<?php do_action( 'woocommerce_pay_order_before_payment' ); // Apple Pay i Google Pay. ?>
 			<p class="rm-or"><span>Or</span></p>
+			<?php rmg_express_wait(); ?>
 		</div>
 		<h2>Payment</h2>
 		<div class="rm-co-payment">

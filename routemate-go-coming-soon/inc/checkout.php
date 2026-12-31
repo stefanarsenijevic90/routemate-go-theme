@@ -318,6 +318,7 @@ function rmg_co_form() {
 		<div class="rm-xco">
 			<?php do_action( 'woocommerce_checkout_before_customer_details' ); ?>
 			<p class="rm-or"><span>Or</span></p>
+			<?php rmg_express_wait(); ?>
 		</div>
 		<h2>Contact</h2>
 		<?php rmg_co_fields( 'billing', array( 'billing_email' ) ); ?>
@@ -452,6 +453,33 @@ add_filter( 'woocommerce_customer_default_location_array', function ( $location 
 	$location['state'] = '';
 	return $location;
 } );
+
+/* Apple Pay / Google Pay stižu iz Stripe-a sa zakašnjenjem. Do tada na njihovom mestu stoje
+   pilule iste veličine i boje, koje prava dugmad zamene. Uređaj na kom se nisu pojavila ih više ne vidi. */
+function rmg_express_wait() {
+	$stripe = (array) get_option( 'woocommerce_stripe_settings', array() );
+	$theme  = (string) ( $stripe['express_checkout_button_theme'] ?? $stripe['payment_request_button_theme'] ?? '' );
+	?>
+<div class="rm-xco__wait<?php echo false !== strpos( $theme, 'light' ) ? ' is-light' : ''; ?>" aria-hidden="true"></div>
+<script>
+(function(){
+var box=document.currentScript.parentNode,wait=box.querySelector('.rm-xco__wait'),key='rmgWallets',saved=null,start=Date.now(),first=0;
+try{saved=localStorage.getItem(key)}catch(e){}
+var expect=saved===null?2:Math.min(2,+saved||0);
+function save(n){try{localStorage.setItem(key,n)}catch(e){}}
+if(expect){wait.innerHTML=new Array(expect+1).join('<i></i>');box.classList.add('is-wait')}
+var timer=setInterval(function(){
+var el=box.querySelector('#wc-stripe-express-checkout-element'),n=0,time=Date.now()-start;
+if(el&&el.style.display!=='none'){n=[].filter.call(el.children,function(c){return c.getBoundingClientRect().height>20}).length}
+if(n&&!first){first=Date.now()}
+if(n&&((expect&&n>=expect)||Date.now()-first>1500)){clearInterval(timer);box.classList.remove('is-wait');save(n);return}
+if(!n&&time>6000){box.classList.remove('is-wait')}
+if(!n&&time>20000){clearInterval(timer);save(0)}
+},100);
+})();
+</script>
+	<?php
+}
 
 // Apple Pay / Google Pay: zaobljenje kao u dizajnu (Stripe podešavanje nudi najviše 6px).
 add_action( 'wp_print_footer_scripts', function () {
