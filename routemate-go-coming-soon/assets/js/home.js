@@ -492,7 +492,7 @@ function goToProduct(index) {
   if (!box) return;
   const panel = box.querySelector('.rmh-product__panel');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let index = 0, opener = null;
+  let index = 0, opener = null, keyboard = false;
   function open(i, from) {
     index = i; opener = from;
     const d = data[i], plan = d.plan;
@@ -500,6 +500,8 @@ function goToProduct(index) {
       + '<div class="summary"><span>Device + 6-month plan</span><strong>' + (plan ? esc(plan.price) : 'Currently unavailable') + '</strong></div>'
       + '<div class="product-actions"><button type="button" class="pill" data-action="view">Order now</button><button type="button" class="pill" data-action="add"' + (plan ? '' : ' disabled') + '>Add to cart</button></div></div>';
     box.showModal();
+    // Dodirom ili mišem: fokus ide na sam prozor, da X ne izgleda izabrano. Tastaturom: na X.
+    if (!keyboard) box.focus({preventScroll: true});
     box.scrollTop = 0;
   }
   function add() {
@@ -510,7 +512,7 @@ function goToProduct(index) {
     document.body.appendChild(form);
     form.submit();
   }
-  $$('.case-pin').forEach(pin => pin.addEventListener('click', () => open(data.findIndex(p => p.slug === pin.dataset.icon), pin)));
+  $$('.case-pin').forEach(pin => pin.addEventListener('click', e => { keyboard = e.detail === 0; open(data.findIndex(p => p.slug === pin.dataset.icon), pin); }));
   box.addEventListener('click', e => {
     if (e.target === box) { box.close(); return; }
     const b = e.target.closest('button');
@@ -519,7 +521,7 @@ function goToProduct(index) {
     else if (b.dataset.action === 'view') { box.close(); goToProduct(index); }
     else if (b.dataset.action === 'add' && !b.disabled) { b.disabled = true; add(); }
   });
-  box.addEventListener('close', () => { if (opener) opener.focus({preventScroll: true}); });
+  box.addEventListener('close', () => { if (!opener) return; if (keyboard) opener.focus({preventScroll: true}); else opener.blur(); });
   window.addEventListener('pageshow', e => { if (e.persisted && box.open) box.close(); });
 })();
 reduce.onchange = () => {

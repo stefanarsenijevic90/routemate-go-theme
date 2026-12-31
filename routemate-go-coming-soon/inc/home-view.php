@@ -176,7 +176,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="intro"><h2><?php echo $t( 'final-title' ); ?></h2><p class="sub"><?php echo $t( 'final-sub' ); ?></p></div>
 <a class="pill" href="<?php echo esc_url( $shop ); ?>"><?php echo $t( 'final-button' ); ?></a>
 </section>
-<dialog class="rmh-product" aria-labelledby="rmh-product-title">
+<dialog class="rmh-product" aria-labelledby="rmh-product-title" tabindex="-1">
 <button type="button" class="close round" data-icon="close" aria-label="Close"></button>
 <div class="rmh-product__panel"></div>
 </dialog>

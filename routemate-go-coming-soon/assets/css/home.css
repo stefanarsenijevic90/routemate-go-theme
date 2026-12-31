@@ -689,6 +689,7 @@ html:has(.rmh){scroll-behavior:smooth;scroll-padding-top:72px}
 @media (max-width:767px){.rmh .story .vehicles-story-photo{object-position:98% center}}
 
 .rmh .rmh-product{text-align:left}
+.rmh .rmh-product:focus,.rmh .rmh-product:focus-visible{outline:0}
 .rmh .rmh-product .studio{background:radial-gradient(ellipse,#fff,#f0f1f6);height:clamp(165px,32svh,340px);display:grid;place-items:center;position:relative;overflow:hidden}
 .rmh .rmh-product .studio img{height:76%;width:75%;object-fit:contain;position:absolute;animation:rmh-unveil .85s var(--ease) both}
 @keyframes rmh-unveil{from{opacity:0;transform:scale(.75) translateY(16px) rotate(-10deg)}}
@@ -710,3 +711,5 @@ html:has(.rmh){scroll-behavior:smooth;scroll-padding-top:72px}
 .rmh .rmh-product .product-actions{gap:8px}
 .rmh .rmh-product .modalbody{padding-inline:12px}
 }
+/* Pas na telefonu uvećan 30% (dizajner, 31.12.). clip-path drži sliku u istom okviru. */
+@media (max-width:767px){.rmh .story .pets-story-photo{scale:1.3;transform-origin:47% 65%;clip-path:inset(15% 12.23% 8.4% 10.85%)}}
