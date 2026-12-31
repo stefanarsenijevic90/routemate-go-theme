@@ -12,6 +12,34 @@ function rmg_ts_on() {
 	return defined( 'RMG_TURNSTILE_SITE_KEY' ) && RMG_TURNSTILE_SITE_KEY && defined( 'RMG_TURNSTILE_SECRET_KEY' ) && RMG_TURNSTILE_SECRET_KEY;
 }
 
+/* Forma ne ide na server bez tokena: sačeka ga, a ako ne stigne, pokaže widget i razlog. */
+function rmg_ts_js() {
+	return <<<'JS'
+(function(){
+var code='';
+window.rmgTsShow=function(){document.querySelectorAll('.rm-turnstile').forEach(function(e){e.classList.add('is-on')})};
+window.rmgTsError=function(c){code=c};
+function token(f){var i=f.querySelector('[name="cf-turnstile-response"]');return i&&i.value}
+document.addEventListener('submit',function(e){
+var f=e.target,w=f.querySelector&&f.querySelector('.rm-turnstile');
+if(!w||token(f)){return}
+e.preventDefault();e.stopImmediatePropagation();
+if(f.rmgWait){return}
+var button=e.submitter,start=Date.now(),msg=f.querySelector('.rm-turnstile-msg');
+msg.textContent='Checking your browser\u2026';
+f.rmgWait=setInterval(function(){
+var ok=token(f);
+if(!ok&&Date.now()-start<10000){return}
+clearInterval(f.rmgWait);f.rmgWait=null;
+if(ok){msg.textContent='';f.requestSubmit(button||undefined);return}
+w.classList.add('is-on');
+msg.textContent='We could not verify your browser. Reload the page or try another browser.'+(code?' (Error '+code+')':'');
+},250);
+},true);
+})();
+JS;
+}
+
 /* Widget se vidi samo kad Cloudflare traži klik; inače ne zauzima mesto u formi. */
 function rmg_ts_field( $action ) {
 	if ( ! rmg_ts_on() ) {
@@ -23,10 +51,10 @@ function rmg_ts_field( $action ) {
 	$css         = '';
 	if ( ! $done ) {
 		$done = true;
-		$css  = '<style>.rm-turnstile:not(.is-on){position:absolute;width:300px;height:0;overflow:hidden}</style>'
-			. '<script>window.rmgTsShow=function(){document.querySelectorAll(".rm-turnstile").forEach(function(e){e.classList.add("is-on")})}</script>';
+		$css  = '<style>.rm-turnstile:not(.is-on){position:absolute;width:300px;height:0;overflow:hidden}.rm-turnstile-msg{margin:8px 0 12px;font-size:13px;line-height:18px;color:#626267}.rm-turnstile-msg:empty{display:none}</style>'
+			. '<script>' . rmg_ts_js() . '</script>';
 	}
-	return $css . '<div class="cf-turnstile rm-turnstile" data-sitekey="' . esc_attr( RMG_TURNSTILE_SITE_KEY ) . '" data-action="' . esc_attr( $action ) . '" data-appearance="interaction-only" data-size="flexible" data-theme="light" data-before-interactive-callback="rmgTsShow"></div>';
+	return $css . '<div class="cf-turnstile rm-turnstile" data-sitekey="' . esc_attr( RMG_TURNSTILE_SITE_KEY ) . '" data-action="' . esc_attr( $action ) . '" data-appearance="interaction-only" data-size="flexible" data-theme="light" data-before-interactive-callback="rmgTsShow" data-error-callback="rmgTsError"></div><p class="rm-turnstile-msg" role="status"></p>';
 }
 
 /* Token važi jednom, pa se rezultat pamti za ceo zahtev. Ako Cloudflare ne odgovori, forma se odbija. */
