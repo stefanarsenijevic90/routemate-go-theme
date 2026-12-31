@@ -711,5 +711,10 @@ html:has(.rmh){scroll-behavior:smooth;scroll-padding-top:72px}
 .rmh .rmh-product .product-actions{gap:8px}
 .rmh .rmh-product .modalbody{padding-inline:12px}
 }
-/* Pas na telefonu uvećan 50% (dizajner, 31.12.). clip-path drži sliku u istom okviru. */
-@media (max-width:767px){.rmh .story .pets-story-photo{scale:1.5;transform-origin:47% 65%;clip-path:inset(21.67% 17.67% 12% 15.67%)}}
+/* Pas na telefonu: kadar iz dizajnerove makete (31.12.). Menja se samo slika: ::before drži njeno mesto u rasporedu,
+   a slika je van toka, pa kartica i tekst ostaju isti. --s je ograničen visinom slike, da pas ostane ceo. */
+@media (max-width:767px){
+.rmh .story:has(.pets-story-photo){--H:calc(clamp(234px,67vw,340px) + var(--media-extra,0px));--W:calc(100vw - 32px);--s:min(var(--W),calc(var(--H) * 1.199));--l:calc(var(--s) * .7325 - (var(--W) - var(--s)) / 2);--t:calc(var(--s) * .5497)}
+.rmh .story:has(.pets-story-photo)::before{content:"";flex:none;height:var(--H)}
+.rmh .story .pets-story-photo{position:absolute;inset:auto;left:calc(0px - var(--l));top:calc(0px - var(--t));width:calc(var(--s) * 2.7126);height:calc(var(--s) * 1.8079);max-width:none;object-fit:cover;object-position:center;scale:none;transform:none;clip-path:inset(var(--t) calc(100% - var(--l) - var(--W)) calc(100% - var(--t) - var(--H) + 1px) var(--l))}
+}
